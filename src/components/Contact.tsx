@@ -1,0 +1,298 @@
+import { useState, FormEvent } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
+import { Inquiry } from '../types';
+import { PERSONAL_INFO } from '../data/portfolioData';
+import { Mail, CheckCircle, Send, ArrowRight, Loader2, Sparkles, FolderLock } from 'lucide-react';
+
+interface ContactProps {
+  onToggleInquiriesHub: () => void;
+}
+
+export default function Contact({ onToggleInquiriesHub }: ContactProps) {
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [projectType, setProjectType] = useState('Product Design');
+  const [message, setMessage] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSuccess, setIsSuccess] = useState(false);
+  const [errorMessage, setErrorMessage] = useState('');
+
+  const projectTypes = [
+    'Product Design',
+    'Full Stack Web',
+    'Mobile Application',
+    'Brand Experience',
+    'Consultation'
+  ];
+
+  const handleSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    if (!name.trim() || !email.trim() || !message.trim()) {
+      setErrorMessage('Please completely fill in name, email, and your query details.');
+      return;
+    }
+    setErrorMessage('');
+    setIsSubmitting(true);
+
+    // Simulate clean server response latency
+    setTimeout(() => {
+      try {
+        const newInquiry: Inquiry = {
+          id: 'inq-' + Math.random().toString(36).substr(2, 9),
+          name: name.trim(),
+          email: email.trim().toLowerCase(),
+          projectType,
+          message: message.trim(),
+          date: new Date().toISOString().split('T')[0],
+          status: 'new'
+        };
+
+        const existingStr = localStorage.getItem('sahil_portfolio_inquiries');
+        const existing: Inquiry[] = existingStr ? JSON.parse(existingStr) : [];
+        existing.unshift(newInquiry);
+        localStorage.setItem('sahil_portfolio_inquiries', JSON.stringify(existing));
+
+        setIsSuccess(true);
+        setIsSubmitting(false);
+
+        // Reset variables
+        setName('');
+        setEmail('');
+        setMessage('');
+        setProjectType('Product Design');
+      } catch (err) {
+        setIsSubmitting(false);
+        setErrorMessage('Failed to submit form. Please check your storage settings and try again.');
+      }
+    }, 1500);
+  };
+
+  return (
+    <section 
+      id="contact" 
+      className="py-24 px-4 sm:px-6 md:px-12 bg-[#0A0A0A] text-white border-t border-white/5 relative"
+    >
+      <div className="max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          
+          {/* Left Column Description Detail Area (5/12 spanned) */}
+          <div className="lg:col-span-5 space-y-8">
+            <div className="space-y-2">
+              <span className="font-mono text-xs tracking-widest text-[#BCFF00] uppercase block">
+                // GET IN TOUCH & COLLABORATE
+              </span>
+              <h2 className="font-display text-4xl sm:text-5xl font-black tracking-tight text-white uppercase">
+                Let&apos;s build the next product.
+              </h2>
+            </div>
+            
+            <p className="text-white/50 font-sans text-sm sm:text-base leading-relaxed">
+              Have an interactive layout concept, code specification, or business inquiry? Leave a message below, and I will get back to you within 24 working hours.
+            </p>
+
+            <div className="space-y-4 pt-4">
+              <div className="flex items-center gap-4 bg-[#161616] p-4 rounded-2xl border border-white/10 shadow-xl">
+                <div className="w-10 h-10 rounded-xl bg-black text-[#BCFF00] flex items-center justify-center font-bold">
+                  <Mail className="w-5 h-5" />
+                </div>
+                <div>
+                  <span className="text-[10px] tracking-widest font-mono text-white/30 block uppercase">
+                    DIRECT MAIL SPEC
+                  </span>
+                  <a 
+                    href={`mailto:${PERSONAL_INFO.socials.email}`}
+                    className="font-display font-medium text-sm text-white hover:text-[#BCFF00] transition-colors"
+                  >
+                    {PERSONAL_INFO.socials.email}
+                  </a>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-4 bg-[#161616] p-4 rounded-2xl border border-white/10 shadow-xl">
+                <div className="w-10 h-10 rounded-xl bg-black text-[#BCFF00] flex items-center justify-center font-bold">
+                  <Sparkles className="w-4 h-4" />
+                </div>
+                <div>
+                  <span className="text-[10px] tracking-widest font-mono text-white/30 block uppercase">
+                    AVAILABILITY SLATE
+                  </span>
+                  <p className="font-display font-medium text-sm text-white uppercase">
+                    Accepting freelance consultancies &mdash; Q3 2026 Ready
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Special Client Portal Link */}
+            <div className="pt-6 border-t border-white/10">
+              <button
+                type="button"
+                onClick={onToggleInquiriesHub}
+                className="inline-flex items-center gap-2 text-xs font-mono tracking-wider text-white/60 hover:text-[#BCFF00] transition-colors bg-[#161616] hover:bg-[#202020] px-4 py-2 rounded-xl border border-white/10 shadow-md cursor-pointer whitespace-nowrap"
+              >
+                <FolderLock className="w-3.5 h-3.5" />
+                <span>Sahil&apos;s Inquiries Dashboard [Admin View]</span>
+              </button>
+              <p className="text-[10px] text-white/30 font-mono mt-2 ml-1">
+                *Mock/sandbox admin panel powered by localStorage to browse submissions locally.
+              </p>
+            </div>
+          </div>
+
+          {/* Right Column Interactive Form (7/12 spanned) */}
+          <div className="lg:col-span-7 bg-[#0F0F0F] p-8 sm:p-10 rounded-3xl border border-white/10 shadow-2xl">
+            <AnimatePresence mode="wait">
+              {!isSuccess ? (
+                <motion.form 
+                  key="form"
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  onSubmit={handleSubmit}
+                  className="space-y-6"
+                >
+                  {/* Error Notification Banner */}
+                  {errorMessage && (
+                    <motion.div 
+                      initial={{ opacity: 0, x: -10 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      className="bg-rose-950/40 text-rose-200 text-xs px-4 py-3 rounded-xl border border-rose-900/30 font-sans font-medium"
+                    >
+                      {errorMessage}
+                    </motion.div>
+                  )}
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    {/* Name Input */}
+                    <div className="space-y-2">
+                      <label htmlFor="name" className="text-xs font-display font-semibold text-white/60 tracking-wider uppercase block">
+                        Your Name
+                      </label>
+                      <input
+                        id="name"
+                        type="text"
+                        placeholder="John Doe"
+                        value={name}
+                        onChange={(e) => setName(e.target.value)}
+                        className="w-full px-4 py-3 rounded-xl bg-[#161616] border border-white/10 focus:outline-none focus:ring-1 focus:ring-[#BCFF00] focus:border-[#BCFF00] font-sans text-sm text-white placeholder-white/20 transition-all"
+                        required
+                      />
+                    </div>
+
+                    {/* Email Input */}
+                    <div className="space-y-2">
+                      <label htmlFor="email" className="text-xs font-display font-semibold text-white/60 tracking-wider uppercase block">
+                        Email Address
+                      </label>
+                      <input
+                        id="email"
+                        type="email"
+                        placeholder="john@example.com"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        className="w-full px-4 py-3 rounded-xl bg-[#161616] border border-white/10 focus:outline-none focus:ring-1 focus:ring-[#BCFF00] focus:border-[#BCFF00] font-sans text-sm text-white placeholder-white/20 transition-all"
+                        required
+                      />
+                    </div>
+                  </div>
+
+                  {/* Project Type Chips Selector */}
+                  <div className="space-y-3">
+                    <span className="text-xs font-display font-semibold text-white/60 tracking-wider uppercase block">
+                      Scope of Collaboration
+                    </span>
+                    <div className="flex flex-wrap gap-2">
+                      {projectTypes.map((type) => (
+                        <button
+                          key={type}
+                          type="button"
+                          onClick={() => setProjectType(type)}
+                          className={`px-3.5 py-2 rounded-xl text-xs font-display font-medium border transition-colors cursor-pointer ${
+                            projectType === type 
+                              ? 'bg-[#BCFF00] text-black border-[#BCFF00] font-bold shadow-sm' 
+                              : 'bg-[#161616] text-white/60 border-white/10 hover:bg-[#202020]'
+                          }`}
+                        >
+                          {type.toUpperCase()}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Message Input */}
+                  <div className="space-y-2">
+                    <label htmlFor="message" className="text-xs font-display font-semibold text-white/60 tracking-wider uppercase block">
+                      Project Specifications
+                    </label>
+                    <textarea
+                      id="message"
+                      rows={5}
+                      placeholder="Share a brief brief regarding your deliverables, milestones, tech stack or budget constraints..."
+                      value={message}
+                      onChange={(e) => setMessage(e.target.value)}
+                      className="w-full px-4 py-3 rounded-xl bg-[#161616] border border-white/10 focus:outline-none focus:ring-1 focus:ring-[#BCFF00] focus:border-[#BCFF00] font-sans text-sm text-white placeholder-white/20 transition-all resize-none"
+                      required
+                    />
+                  </div>
+
+                  {/* Submit Button Trigger */}
+                  <button
+                    id="submit-form-button"
+                    type="submit"
+                    disabled={isSubmitting}
+                    className="w-full py-4 bg-[#BCFF00] text-black rounded-xl text-xs font-display font-bold tracking-widest hover:bg-white disabled:bg-neutral-800 disabled:text-white/40 transition-all cursor-pointer flex items-center justify-center gap-3 shadow-md hover:shadow-xl hover:translate-y-[-1px] active:translate-y-0"
+                  >
+                    {isSubmitting ? (
+                      <>
+                        <Loader2 className="w-4 h-4 animate-spin text-black" />
+                        <span>PROCESSING INQUIRY...</span>
+                      </>
+                    ) : (
+                      <>
+                        <span>TRANSMIT DETAILS</span>
+                        <Send className="w-3.5 h-3.5 animate-pulse" />
+                      </>
+                    )}
+                  </button>
+                </motion.form>
+              ) : (
+                <motion.div 
+                  key="success"
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0 }}
+                  className="py-12 flex flex-col items-center justify-center text-center space-y-6"
+                >
+                  <div className="w-16 h-16 rounded-full bg-[#BCFF00]/10 text-[#BCFF00] flex items-center justify-center border border-[#BCFF00]/20 shadow-xl">
+                    <CheckCircle className="w-8 h-8" />
+                  </div>
+                  
+                  <div className="space-y-2 max-w-md">
+                    <h3 className="font-display text-2xl font-black tracking-tight text-white uppercase">
+                      Transmission Successful!
+                    </h3>
+                    <p className="text-white/50 font-sans text-sm leading-relaxed">
+                      Thank you. Your project brief has been added to our localized local file ledger database successfully. Sahil will follow up with you shortly.
+                    </p>
+                  </div>
+
+                  <button
+                    onClick={() => {
+                      setIsSuccess(false);
+                      setErrorMessage('');
+                    }}
+                    className="px-6 py-3 bg-[#BCFF00] text-black text-xs font-display font-bold tracking-widest rounded-xl hover:bg-white transition-colors flex items-center gap-2 cursor-pointer shadow-md"
+                  >
+                    <span>SUBMIT ANOTHER BRIEF</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  );
+}

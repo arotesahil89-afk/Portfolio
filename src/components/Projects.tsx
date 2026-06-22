@@ -1,0 +1,233 @@
+import { useState } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
+import { PROJECTS } from '../data/portfolioData';
+import { Project } from '../types';
+import { ArrowUpRight, X, ExternalLink, Github, Zap } from 'lucide-react';
+
+export default function Projects() {
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [activeFilter, setActiveFilter] = useState<string>('All');
+
+  // Dynamically extract categories
+  const categories = ['All', ...Array.from(new Set(PROJECTS.map(p => p.category)))];
+
+  const filteredProjects = activeFilter === 'All' 
+    ? PROJECTS 
+    : PROJECTS.filter(p => p.category === activeFilter);
+
+  return (
+    <section 
+      id="work" 
+      className="py-24 px-4 sm:px-6 md:px-12 bg-[#0A0A0A] text-white border-t border-white/5"
+    >
+      <div className="max-w-7xl mx-auto">
+        
+        {/* Section Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-4">
+          <div className="space-y-2">
+            <span className="font-mono text-xs tracking-widest text-[#BCFF00] uppercase block">
+              // ARCHIVE & LAUNCHES
+            </span>
+            <h2 className="font-display text-4xl sm:text-5xl font-black tracking-tight text-white uppercase">
+              Selected Projects
+            </h2>
+          </div>
+
+          {/* Categories Selector Chips */}
+          <div className="flex flex-wrap gap-2 pt-2 md:pt-0">
+            {categories.map(category => (
+              <button
+                key={category}
+                onClick={() => setActiveFilter(category)}
+                className={`px-4 py-2 rounded-xl text-xs font-display font-medium tracking-wide transition-all duration-300 cursor-pointer ${
+                  activeFilter === category 
+                    ? 'bg-[#BCFF00] text-black font-bold shadow-md' 
+                    : 'bg-[#161616] text-white/60 hover:text-[#BCFF00] hover:bg-[#202020] border border-white/10'
+                }`}
+              >
+                {category.toUpperCase()}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Dynamic Project Grid */}
+        <motion.div 
+          layout
+          className="grid grid-cols-1 md:grid-cols-2 gap-8"
+        >
+          <AnimatePresence mode="popLayout">
+            {filteredProjects.map((project) => (
+              <motion.article
+                layout
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.95 }}
+                transition={{ duration: 0.4 }}
+                key={project.id}
+                onClick={() => setSelectedProject(project)}
+                className="group bg-[#0F0F0F] rounded-3xl overflow-hidden border border-white/10 hover:border-[#BCFF00]/40 shadow-2xl transition-all duration-500 cursor-pointer flex flex-col justify-between"
+              >
+                {/* Visual Cover Wrapper */}
+                <div className="aspect-[4/3] w-full overflow-hidden bg-neutral-900 relative">
+                  <img 
+                    src={project.image} 
+                    alt={project.title}
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-cover object-center group-hover:scale-105 duration-700 ease-out transition-all grayscale md:group-hover:grayscale-0"
+                  />
+                  {/* Absolute Category Tags */}
+                  <div className="absolute top-4 left-4">
+                    <span className="text-[9px] font-mono tracking-widest font-extrabold uppercase bg-[#BCFF00] text-black py-1.5 px-3.5 rounded-full border border-black/10 shadow-md">
+                      {project.category}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Content Panel */}
+                <div className="p-6 sm:p-8 space-y-4 bg-[#0F0F0F]">
+                  <div className="flex justify-between items-start gap-4">
+                    <h3 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-white group-hover:text-[#BCFF00] transition-colors uppercase">
+                      {project.title}
+                    </h3>
+                    <div className="w-9 h-9 rounded-full border border-white/20 text-white flex items-center justify-center group-hover:bg-[#BCFF00] group-hover:text-black transition-all duration-300">
+                      <ArrowUpRight className="w-4 h-4" />
+                    </div>
+                  </div>
+
+                  <p className="text-white/55 text-sm leading-relaxed line-clamp-2">
+                    {project.description}
+                  </p>
+
+                  <div className="flex flex-wrap gap-1.5 pt-3">
+                    {project.tags.slice(0, 3).map((tag) => (
+                      <span 
+                        key={tag}
+                        className="px-2.5 py-1 bg-[#161616] text-white/80 rounded-lg text-xs font-mono border border-white/5"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                    {project.tags.length > 3 && (
+                      <span className="px-2.5 py-1 bg-[#161616] text-white/40 rounded-lg text-xs font-mono border border-white/5">
+                        +{project.tags.length - 3} more
+                      </span>
+                    )}
+                  </div>
+                </div>
+              </motion.article>
+            ))}
+          </AnimatePresence>
+        </motion.div>
+
+        {/* Immersive Expanded Description Modal Overlay */}
+        <AnimatePresence>
+          {selectedProject && (
+            <motion.div 
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="fixed inset-0 z-50 flex items-center justify-center px-4 bg-black/80 backdrop-blur-md"
+              onClick={() => setSelectedProject(null)}
+            >
+              <motion.div 
+                initial={{ scale: 0.9, y: 20 }}
+                animate={{ scale: 1, y: 0 }}
+                exit={{ scale: 0.9, y: 20 }}
+                transition={{ type: 'spring', damping: 25, stiffness: 350 }}
+                className="bg-[#0F0F0F] rounded-3xl max-w-3xl w-full max-h-[85vh] overflow-y-auto shadow-2xl border border-white/10"
+                onClick={(e) => e.stopPropagation()}
+              >
+                {/* Hero Banner inside the Modal */}
+                <div className="relative aspect-[16/9] w-full bg-neutral-900 overflow-hidden">
+                  <img 
+                    src={selectedProject.image} 
+                    alt={selectedProject.title} 
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-cover"
+                  />
+                  <button 
+                    onClick={() => setSelectedProject(null)}
+                    className="absolute top-4 right-4 w-9 h-9 bg-black/90 backdrop-blur-md border border-white/10 text-white rounded-full flex items-center justify-center hover:bg-[#BCFF00] hover:text-black transition-colors cursor-pointer shadow-md"
+                  >
+                    <X className="w-5 h-5" />
+                  </button>
+                </div>
+
+                {/* Body Details panel inside Modal */}
+                <div className="p-6 sm:p-8 space-y-6">
+                  <div className="space-y-2">
+                    <span className="text-xs font-mono tracking-widest text-[#BCFF00] font-bold uppercase block">
+                      {selectedProject.category}
+                    </span>
+                    <h3 className="font-display text-2xl sm:text-3xl font-black tracking-tight text-white uppercase">
+                      {selectedProject.title}
+                    </h3>
+                  </div>
+
+                  {selectedProject.impact && (
+                    <div className="bg-[#BCFF00]/5 rounded-2xl p-4 flex items-center gap-3 border-l-4 border-[#BCFF00] border-y border-r border-white/5">
+                      <div className="w-8 h-8 rounded-lg bg-[#BCFF00] text-black flex items-center justify-center font-bold">
+                        <Zap className="w-4 h-4" />
+                      </div>
+                      <div>
+                        <span className="text-[10px] text-[#BCFF00] font-mono tracking-wider font-bold block">MEASURABLE IMPACT SUMMARY</span>
+                        <p className="text-sm font-sans font-medium text-white">{selectedProject.impact}</p>
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="space-y-4">
+                    <h4 className="font-display font-bold text-white text-base">PROJECT INSIGHTS</h4>
+                    <p className="text-white/60 text-sm sm:text-base leading-relaxed">
+                      {selectedProject.longDescription || selectedProject.description}
+                    </p>
+                  </div>
+
+                  <div className="space-y-3 pt-2">
+                    <h4 className="font-display font-semibold text-white/40 text-sm">DEVELOPMENT TOOLSET</h4>
+                    <div className="flex flex-wrap gap-2">
+                      {selectedProject.tags.map((tag) => (
+                        <span 
+                          key={tag}
+                          className="px-3 py-1 bg-[#161616] text-white/80 border border-white/5 rounded-xl text-xs font-mono"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Buttons Trigger */}
+                  <div className="pt-6 border-t border-white/10 flex flex-col sm:flex-row gap-3">
+                    <a
+                      href={selectedProject.demoUrl || '#'}
+                      onClick={(e) => {
+                        if (selectedProject.demoUrl === '#') e.preventDefault();
+                      }}
+                      className="flex-1 py-3 bg-[#BCFF00] text-black rounded-xl hover:bg-white transition-colors text-center text-xs font-display tracking-widest font-bold flex items-center justify-center gap-2"
+                    >
+                      <span>LIVE PREVIEW</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                    <a
+                      href={selectedProject.githubUrl || '#'}
+                      onClick={(e) => {
+                        if (selectedProject.githubUrl === '#') e.preventDefault();
+                      }}
+                      className="flex-1 py-3 bg-transparent border border-white/20 text-white rounded-xl hover:bg-[#161616] transition-colors text-center text-xs font-display tracking-widest font-bold flex items-center justify-center gap-2"
+                    >
+                      <span>SOURCE CODE</span>
+                      <Github className="w-3.5 h-3.5" />
+                    </a>
+                  </div>
+                </div>
+              </motion.div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+      </div>
+    </section>
+  );
+}
