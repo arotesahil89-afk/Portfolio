@@ -1,6 +1,6 @@
 import { motion } from 'motion/react';
 import { PERSONAL_INFO } from '../data/portfolioData';
-import { Sparkles, Terminal, Award, HelpCircle } from 'lucide-react';
+import { Sparkles, Terminal, Award, HelpCircle, Briefcase, GraduationCap } from 'lucide-react';
 
 export default function About() {
   return (
@@ -20,7 +20,7 @@ export default function About() {
             </h2>
           </div>
           <div className="max-w-md text-white/50 font-display text-sm leading-relaxed">
-            Integrating engineering integrity with flawless aesthetic interfaces. Dedicated to creating high-performance tools for web users worldwide.
+            Full-stack developer specializing in Python, Node.js, and React. Passionate about building robust web applications and solving real-world challenges.
           </div>
         </div>
 
@@ -82,6 +82,94 @@ export default function About() {
             ))}
           </div>
 
+          {/* Internship Experience Block (6/12 spanning desktop) */}
+          <motion.div 
+            whileHover={{ y: -4 }}
+            transition={{ duration: 0.3 }}
+            className="lg:col-span-6 bg-[#161616] p-8 sm:p-10 rounded-3xl border border-white/10 flex flex-col justify-between space-y-6 shadow-xl group"
+          >
+            <div className="space-y-4">
+              <div className="w-10 h-10 rounded-xl bg-[#BCFF00] text-black flex items-center justify-center font-bold">
+                <Briefcase className="w-5 h-5" />
+              </div>
+              <div className="space-y-1">
+                <span className="font-mono text-xs tracking-widest text-[#BCFF00] uppercase block">
+                  // NexBuild Technologies
+                </span>
+                <h3 className="font-display text-2xl font-bold tracking-tight text-white uppercase">
+                  Full Stack Developer Intern
+                </h3>
+              </div>
+              <ul className="space-y-2 text-white/75 font-sans text-sm leading-relaxed list-none pl-0">
+                <li className="flex items-start gap-2">
+                  <span className="text-[#BCFF00] font-mono mt-1 select-none">▪</span>
+                  <span>Developed and maintained full-stack web applications using modern backend and frontend libraries.</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-[#BCFF00] font-mono mt-1 select-none">▪</span>
+                  <span>Built responsive user interfaces and integrated robust APIs with database management.</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-[#BCFF00] font-mono mt-1 select-none">▪</span>
+                  <span>Participated in end-to-end debugging, unit testing, and deployment workflows.</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-[#BCFF00] font-mono mt-1 select-none">▪</span>
+                  <span>Collaborated with engineering teams to craft scalable product solutions.</span>
+                </li>
+              </ul>
+            </div>
+          </motion.div>
+
+          {/* Education Block (6/12 spanning desktop) */}
+          <motion.div 
+            whileHover={{ y: -4 }}
+            transition={{ duration: 0.3 }}
+            className="lg:col-span-6 bg-[#161616] p-8 sm:p-10 rounded-3xl border border-white/10 flex flex-col justify-between space-y-6 shadow-xl group"
+          >
+            <div className="space-y-4">
+              <div className="w-10 h-10 rounded-xl bg-[#BCFF00] text-black flex items-center justify-center font-bold">
+                <GraduationCap className="w-5 h-5" />
+              </div>
+              <div className="space-y-1">
+                <span className="font-mono text-xs tracking-widest text-[#BCFF00] uppercase block">
+                  // ACADEMIC CREDENTIALS
+                </span>
+                <h3 className="font-display text-2xl font-bold tracking-tight text-white uppercase">
+                  Education
+                </h3>
+              </div>
+              <div className="space-y-4 pt-2">
+                <div className="border-l-2 border-[#BCFF00] pl-4 py-1 space-y-1">
+                  <h4 className="font-display font-bold text-white text-sm sm:text-base uppercase">
+                    B.Sc. Information Technology
+                  </h4>
+                  <p className="text-white/60 text-xs font-sans">
+                    Vidyalankar School of Information Technology (Expected 2027)
+                  </p>
+                </div>
+
+                <div className="border-l-2 border-white/20 pl-4 py-1 space-y-1">
+                  <h4 className="font-display font-semibold text-white/80 text-sm uppercase">
+                    Higher Secondary Certificate (HSC)
+                  </h4>
+                  <p className="text-white/50 text-xs font-sans">
+                    N. G. Acharya &amp; D. K. Marathe College
+                  </p>
+                </div>
+
+                <div className="border-l-2 border-white/20 pl-4 py-1 space-y-1">
+                  <h4 className="font-display font-semibold text-white/80 text-sm uppercase">
+                    Secondary School Certificate (SSC)
+                  </h4>
+                  <p className="text-white/50 text-xs font-sans">
+                    Kartik High School
+                  </p>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+
           {/* Additional Highlights Block (full horizontal scale) */}
           <motion.div 
             whileHover={{ y: -4 }}
@@ -95,10 +183,10 @@ export default function About() {
                 </span>
               </div>
               <h4 className="font-display text-xl sm:text-2xl font-bold tracking-tight uppercase text-white">
-                Interested in shipping a high fidelity workspace?
+                Interested in collaborating on a software solution?
               </h4>
               <p className="text-white/50 text-sm max-w-2xl leading-relaxed">
-                I assist design studios, remote startups, and product innovators build fast React modules, interactive layouts, and solid APIs. All source codes are written in TypeScript with maximum durability.
+                I build robust backend logic using Python/Django and Node.js/Express, construct structured SQL and NoSQL database schemas, and engineer clean frontend interfaces in React.js. Let's work together to launch your next project.
               </p>
             </div>
 

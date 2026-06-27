@@ -14,7 +14,7 @@ export default function Skills() {
     { id: 'All', label: 'All STACK', icon: Code },
     { id: 'Frontend', label: 'FRONTEND', icon: Layers },
     { id: 'Backend', label: 'BACKEND', icon: Database },
-    { id: 'Design', label: 'UX/DESIGN', icon: Compass }
+    { id: 'Others', label: 'DB & TOOLS', icon: Compass }
   ];
 
   // Helper mapping for skill badge colors or gradients
@@ -42,7 +42,7 @@ export default function Skills() {
             </h2>
           </div>
           <div className="max-w-md text-white/50 font-display text-sm leading-relaxed">
-            Continuously advancing. Standardized on TypeScript architectures for type safety, and clean Figma practices for pristine system workflows.
+            Hands-on technical stack built around Python, JavaScript, Django, Node.js, relational (MySQL/PostgreSQL) and NoSQL (MongoDB) databases, and API development.
           </div>
         </div>
 

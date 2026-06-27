@@ -55,21 +55,27 @@ export default function Hero({ onScrollToNext }: HeroProps) {
           </motion.div>
         </div>
 
-        {/* Foreground Portrait Overlap */}
+        {/* Foreground 3D Robot Spline Overlap (No frame, background transparent, 60% of page) */}
         <motion.div 
           initial={{ y: 80, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 1, delay: 0.4, ease: 'easeOut' }}
-          className="relative z-10 w-64 sm:w-80 md:w-[26rem] h-80 sm:h-[26rem] md:h-[32rem] overflow-hidden rounded-2xl sm:rounded-3xl shadow-2xl border-4 border-[#BCFF00]/40 md:hover:scale-[1.02] transition-transform duration-500 cursor-pointer group"
+          className="relative z-10 w-full md:w-[60vw] h-[50vh] md:h-[60vh] overflow-hidden bg-transparent"
         >
-          <img 
-            src="https://images.unsplash.com/photo-1531427186611-ecfd6d936c79?auto=format&fit=crop&h=1000&w=750&q=80"
-            alt="Sahil Arote Portfolio Portrait" 
-            referrerPolicy="no-referrer"
-            className="w-full h-full object-cover object-center grayscale hover:grayscale-0 transition-all duration-700 ease-in-out scale-105 group-hover:scale-100"
+          <iframe 
+            src="https://my.spline.design/nexbotrobotcharacterconcept-LZQ9RBQOSLWXp6TemmMKvYBi/" 
+            title="Nexbot 3D Robot Character"
+            className="absolute border-none bg-transparent"
+            style={{
+              top: 0,
+              left: 0,
+              width: '100%',
+              height: 'calc(100% + 60px)', // Pushes bottom out of viewport bounds to hide "Made with Spline" watermark
+              margin: 0,
+              padding: 0
+            }}
+            allow="xr-spatial-tracking"
           />
-          {/* Subtle overlay gradient */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
         </motion.div>
       </div>
 
