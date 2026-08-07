@@ -18,7 +18,7 @@ export default function Projects() {
   return (
     <section 
       id="work" 
-      className="py-24 px-4 sm:px-6 md:px-12 bg-[#0A0A0A] text-white border-t border-white/5"
+      className="py-32 px-4 sm:px-6 md:px-12 bg-[#0A0A0A] text-white border-t border-white/[0.04]"
     >
       <div className="max-w-7xl mx-auto">
         
@@ -54,19 +54,23 @@ export default function Projects() {
         {/* Dynamic Project Grid */}
         <motion.div 
           layout
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.1 }}
+          transition={{ staggerChildren: 0.08 }}
           className="grid grid-cols-1 md:grid-cols-2 gap-8"
         >
           <AnimatePresence mode="popLayout">
             {filteredProjects.map((project) => (
               <motion.article
                 layout
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
+                variants={{ hidden: { opacity: 0, y: 30, filter: 'blur(8px)' }, visible: { opacity: 1, y: 0, filter: 'blur(0px)' } }}
+                whileHover={{ y: -6 }}
+                transition={{ type: 'spring', stiffness: 300, damping: 20 }}
                 exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.4 }}
                 key={project.id}
                 onClick={() => setSelectedProject(project)}
-                className="group bg-[#0F0F0F] rounded-3xl overflow-hidden border border-white/10 hover:border-[#BCFF00]/40 shadow-2xl transition-all duration-500 cursor-pointer flex flex-col justify-between"
+                className="group bg-white/[0.03] backdrop-blur-xl rounded-3xl overflow-hidden border border-white/[0.06] hover:bg-white/[0.05] hover:border-[#BCFF00]/30 hover:shadow-[0_0_30px_rgba(188,255,0,0.08)] shadow-2xl transition-all duration-500 cursor-pointer flex flex-col justify-between"
               >
                 {/* Visual Cover Wrapper */}
                 <div className="aspect-[4/3] w-full overflow-hidden bg-neutral-900 relative">
@@ -74,7 +78,7 @@ export default function Projects() {
                     src={project.image} 
                     alt={project.title}
                     referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover object-center group-hover:scale-105 duration-700 ease-out transition-all grayscale md:group-hover:grayscale-0"
+                    className="w-full h-full object-cover object-center group-hover:scale-110 duration-700 ease-out transition-transform"
                   />
                   {/* Absolute Category Tags */}
                   <div className="absolute top-4 left-4">
@@ -85,8 +89,10 @@ export default function Projects() {
                 </div>
 
                 {/* Content Panel */}
-                <div className="p-6 sm:p-8 space-y-4 bg-[#0F0F0F]">
-                  <div className="flex justify-between items-start gap-4">
+                <div className="p-6 sm:p-8 space-y-4 bg-transparent relative">
+                  <div className="absolute inset-0 bg-gradient-to-b from-transparent to-[#0A0A0A]/50 pointer-events-none" />
+                  <div className="relative z-10">
+                    <div className="flex justify-between items-start gap-4">
                     <h3 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-white group-hover:text-[#BCFF00] transition-colors uppercase">
                       {project.title}
                     </h3>
@@ -114,6 +120,7 @@ export default function Projects() {
                       </span>
                     )}
                   </div>
+                  </div>
                 </div>
               </motion.article>
             ))}
@@ -131,11 +138,11 @@ export default function Projects() {
               onClick={() => setSelectedProject(null)}
             >
               <motion.div 
-                initial={{ scale: 0.9, y: 20 }}
-                animate={{ scale: 1, y: 0 }}
-                exit={{ scale: 0.9, y: 20 }}
-                transition={{ type: 'spring', damping: 25, stiffness: 350 }}
-                className="bg-[#0F0F0F] rounded-3xl max-w-3xl w-full max-h-[85vh] overflow-y-auto shadow-2xl border border-white/10"
+                initial={{ scale: 0.9, y: 30, opacity: 0 }}
+                animate={{ scale: 1, y: 0, opacity: 1 }}
+                exit={{ scale: 0.9, y: 30, opacity: 0 }}
+                transition={{ type: 'spring', damping: 25, stiffness: 300 }}
+                className="bg-[#0F0F0F]/95 backdrop-blur-2xl rounded-3xl max-w-3xl w-full max-h-[85vh] overflow-y-auto shadow-2xl border border-white/[0.06]"
                 onClick={(e) => e.stopPropagation()}
               >
                 {/* Hero Banner inside the Modal */}

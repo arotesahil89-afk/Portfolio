@@ -41,41 +41,15 @@ export default function Hero({ onScrollToNext }: HeroProps) {
         </motion.div>
       </div>
 
-      {/* Extreme Giant Backdrop Typography Section & Center Portrait Overlap */}
-      <div className="relative w-full max-w-7xl mx-auto flex-grow flex items-center justify-center my-6 md:my-0 z-0 select-none">
-        {/* Background Giant Text block */}
-        <div className="absolute w-full flex items-center justify-center pointer-events-none z-0 overflow-hidden">
-          <motion.div 
-            initial={{ scale: 0.9, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ duration: 1.2, ease: 'easeOut' }}
-            className="font-display font-black text-white/[0.04] text-[16vw] leading-none tracking-tighter uppercase select-none w-full text-center truncate whitespace-nowrap flex justify-center text-stroke-white"
-          >
-            SAHIL AROTE
-          </motion.div>
-        </div>
-
-        {/* Foreground 3D Robot Spline Overlap (No frame, background transparent, 60% of page) */}
+      {/* Giant Typography Section */}
+      <div className="relative w-full max-w-7xl mx-auto flex-grow flex items-center justify-center my-12 md:my-16 z-0 select-none">
         <motion.div 
-          initial={{ y: 80, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 1, delay: 0.4, ease: 'easeOut' }}
-          className="relative z-10 w-full md:w-[60vw] h-[50vh] md:h-[60vh] overflow-hidden bg-transparent"
+          initial={{ scale: 0.9, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ duration: 1.2, ease: 'easeOut' }}
+          className="font-display font-black text-white/[0.07] text-[15vw] leading-none tracking-tighter uppercase select-none w-full text-center truncate whitespace-nowrap flex justify-center text-stroke-white pointer-events-none"
         >
-          <iframe 
-            src="https://my.spline.design/nexbotrobotcharacterconcept-LZQ9RBQOSLWXp6TemmMKvYBi/" 
-            title="Nexbot 3D Robot Character"
-            className="absolute border-none bg-transparent"
-            style={{
-              top: 0,
-              left: 0,
-              width: '100%',
-              height: 'calc(100% + 60px)', // Pushes bottom out of viewport bounds to hide "Made with Spline" watermark
-              margin: 0,
-              padding: 0
-            }}
-            allow="xr-spatial-tracking"
-          />
+          SAHIL AROTE
         </motion.div>
       </div>
 

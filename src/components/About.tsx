@@ -6,7 +6,7 @@ export default function About() {
   return (
     <section 
       id="about" 
-      className="py-24 px-4 sm:px-6 md:px-12 bg-[#0F0F0F] text-white border-t border-white/5 relative overflow-hidden"
+      className="py-32 px-4 sm:px-6 md:px-12 bg-[#0F0F0F] text-white border-t border-white/[0.04] relative overflow-hidden"
     >
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
@@ -25,13 +25,22 @@ export default function About() {
         </div>
 
         {/* Bento Board Layout */}
-        <div id="about-bento-grid" className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <motion.div 
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ staggerChildren: 0.08 }}
+          id="about-bento-grid" 
+          className="grid grid-cols-1 lg:grid-cols-12 gap-6"
+        >
           {/* Main Biography Block (8/12 spanning desktop) */}
           <motion.div 
-            whileHover={{ y: -4 }}
-            transition={{ duration: 0.3 }}
-            className="lg:col-span-8 bg-[#161616] p-8 sm:p-10 rounded-3xl border border-white/10 flex flex-col justify-between space-y-8 shadow-xl group"
+            variants={{ hidden: { opacity: 0, y: 30 }, visible: { opacity: 1, y: 0 } }}
+            whileHover={{ y: -6 }}
+            transition={{ type: 'spring', stiffness: 300, damping: 20 }}
+            className="lg:col-span-8 bg-white/[0.03] backdrop-blur-xl p-8 sm:p-10 rounded-3xl border border-white/[0.06] flex flex-col justify-between space-y-8 shadow-xl group hover:bg-white/[0.05] hover:border-white/[0.1] hover:shadow-[0_0_40px_rgba(188,255,0,0.06)] relative overflow-hidden"
           >
+            <div className="absolute top-0 right-0 w-64 h-64 bg-[#BCFF00]/5 blur-3xl rounded-full pointer-events-none" />
             <div className="space-y-4">
               <div className="w-10 h-10 rounded-xl bg-[#BCFF00] text-black flex items-center justify-center font-bold">
                 <Sparkles className="w-5 h-5" />
@@ -65,12 +74,11 @@ export default function About() {
             {PERSONAL_INFO.stats.map((stat, idx) => (
               <motion.div
                 key={stat.label}
-                whileHover={{ scale: 1.03, borderColor: '#BCFF00' }}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: idx * 0.1 }}
-                className="bg-[#0A0A0A] text-white p-6 rounded-2xl flex flex-col justify-between h-40 sm:h-44 shadow-lg border border-white/10"
+                variants={{ hidden: { opacity: 0, y: 30 }, visible: { opacity: 1, y: 0 } }}
+                whileHover={{ y: -6, rotateX: 5, rotateY: -5 }}
+                transition={{ type: 'spring', stiffness: 300, damping: 20 }}
+                className="bg-white/[0.03] backdrop-blur-xl text-white p-6 rounded-2xl flex flex-col justify-between h-40 sm:h-44 shadow-lg border border-white/[0.06] hover:bg-white/[0.05] hover:border-[#BCFF00]/30 hover:shadow-[0_0_30px_rgba(188,255,0,0.06)] relative"
+                style={{ perspective: 1000 }}
               >
                 <div className="text-white/40 font-mono text-[10px] tracking-wider uppercase">
                   {stat.label}
@@ -84,9 +92,10 @@ export default function About() {
 
           {/* Internship Experience Block (6/12 spanning desktop) */}
           <motion.div 
-            whileHover={{ y: -4 }}
-            transition={{ duration: 0.3 }}
-            className="lg:col-span-6 bg-[#161616] p-8 sm:p-10 rounded-3xl border border-white/10 flex flex-col justify-between space-y-6 shadow-xl group"
+            variants={{ hidden: { opacity: 0, y: 30 }, visible: { opacity: 1, y: 0 } }}
+            whileHover={{ y: -6 }}
+            transition={{ type: 'spring', stiffness: 300, damping: 20 }}
+            className="lg:col-span-6 bg-white/[0.03] backdrop-blur-xl p-8 sm:p-10 rounded-3xl border border-white/[0.06] flex flex-col justify-between space-y-6 shadow-xl group hover:bg-white/[0.05] hover:border-white/[0.1] hover:shadow-[0_0_40px_rgba(188,255,0,0.06)]"
           >
             <div className="space-y-4">
               <div className="w-10 h-10 rounded-xl bg-[#BCFF00] text-black flex items-center justify-center font-bold">
@@ -123,9 +132,10 @@ export default function About() {
 
           {/* Education Block (6/12 spanning desktop) */}
           <motion.div 
-            whileHover={{ y: -4 }}
-            transition={{ duration: 0.3 }}
-            className="lg:col-span-6 bg-[#161616] p-8 sm:p-10 rounded-3xl border border-white/10 flex flex-col justify-between space-y-6 shadow-xl group"
+            variants={{ hidden: { opacity: 0, y: 30 }, visible: { opacity: 1, y: 0 } }}
+            whileHover={{ y: -6 }}
+            transition={{ type: 'spring', stiffness: 300, damping: 20 }}
+            className="lg:col-span-6 bg-white/[0.03] backdrop-blur-xl p-8 sm:p-10 rounded-3xl border border-white/[0.06] flex flex-col justify-between space-y-6 shadow-xl group hover:bg-white/[0.05] hover:border-white/[0.1] hover:shadow-[0_0_40px_rgba(188,255,0,0.06)]"
           >
             <div className="space-y-4">
               <div className="w-10 h-10 rounded-xl bg-[#BCFF00] text-black flex items-center justify-center font-bold">
@@ -172,8 +182,10 @@ export default function About() {
 
           {/* Additional Highlights Block (full horizontal scale) */}
           <motion.div 
-            whileHover={{ y: -4 }}
-            className="lg:col-span-12 bg-[#121212] text-white p-8 sm:p-10 rounded-3xl border border-white/10 flex flex-col md:flex-row justify-between items-start md:items-center gap-6 shadow-2xl"
+            variants={{ hidden: { opacity: 0, y: 30 }, visible: { opacity: 1, y: 0 } }}
+            whileHover={{ y: -6 }}
+            transition={{ type: 'spring', stiffness: 300, damping: 20 }}
+            className="lg:col-span-12 bg-[#111111] text-white p-8 sm:p-10 rounded-3xl border border-white/[0.06] flex flex-col md:flex-row justify-between items-start md:items-center gap-6 shadow-2xl hover:bg-white/[0.03] hover:border-white/[0.1] hover:shadow-[0_0_40px_rgba(188,255,0,0.06)]"
           >
             <div className="space-y-3 block">
               <div className="flex items-center gap-2">
@@ -192,12 +204,12 @@ export default function About() {
 
             <a
               href="#contact"
-              className="px-6 py-3.5 bg-[#BCFF00] text-black rounded-xl font-display font-bold text-[10px] tracking-[0.2em] uppercase hover:bg-white transition-colors duration-300 shadow-md self-stretch md:self-auto text-center"
+              className="px-6 py-3.5 bg-[#BCFF00] text-black rounded-xl font-display font-bold text-[10px] tracking-[0.2em] uppercase hover:bg-white transition-colors duration-300 shadow-md self-stretch md:self-auto text-center hover:scale-[1.02]"
             >
               INITIATE PROJECT
             </a>
           </motion.div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

@@ -101,11 +101,12 @@ export default function InquiriesHub({ isOpen, onClose }: InquiriesHubProps) {
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ type: 'spring', damping: 30, stiffness: 280 }}
-            className="w-full max-w-xl md:max-w-2xl bg-[#0F0F0F] text-white h-full shadow-2xl flex flex-col justify-between border-l border-white/10"
+            className="w-full max-w-xl md:max-w-2xl bg-[#0F0F0F]/95 backdrop-blur-2xl text-white h-full shadow-2xl flex flex-col justify-between border-l border-white/[0.06]"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header Block inside Drawer */}
-            <div id="hub-header" className="p-6 md:p-8 border-b border-white/10 flex items-center justify-between bg-[#161616]">
+            <div id="hub-header" className="p-6 md:p-8 border-b border-white/[0.06] flex items-center justify-between bg-transparent relative">
+              <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent pointer-events-none" />
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl bg-black text-[#BCFF00] flex items-center justify-center font-bold">
                   <FolderOpen className="w-5 h-5" />
@@ -133,7 +134,7 @@ export default function InquiriesHub({ isOpen, onClose }: InquiriesHubProps) {
                 inquiries.map((inq) => (
                   <div 
                     key={inq.id} 
-                    className="p-6 bg-[#161616] rounded-2xl border border-white/10 relative group space-y-4 shadow-xl hover:border-[#BCFF00]/40 transition-colors duration-300"
+                    className="p-6 bg-white/[0.03] backdrop-blur-xl rounded-3xl border border-white/[0.06] relative group space-y-4 shadow-xl hover:bg-white/[0.05] hover:border-[#BCFF00]/30 hover:shadow-[0_0_30px_rgba(188,255,0,0.06)] transition-all duration-300"
                   >
                     {/* Top details */}
                     <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
@@ -231,10 +232,11 @@ export default function InquiriesHub({ isOpen, onClose }: InquiriesHubProps) {
 
             {/* Footer Control Panel */}
             {inquiries.length > 0 && (
-              <div id="hub-footer" className="p-6 md:p-8 border-t border-white/10 bg-[#161616] flex items-center justify-between gap-4">
+              <div id="hub-footer" className="p-6 md:p-8 border-t border-white/[0.06] bg-transparent flex items-center justify-between gap-4 relative">
+                <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent pointer-events-none" />
                 <button
                   onClick={clearAll}
-                  className="px-4 py-2.5 bg-[#0D0D11] hover:bg-rose-950/40 border border-rose-900/30 text-rose-400 text-xs font-mono rounded-xl transition-all cursor-pointer"
+                  className="px-4 py-2.5 bg-rose-500/5 hover:bg-rose-500/10 border border-rose-900/30 text-rose-400 text-xs font-mono rounded-xl transition-all cursor-pointer"
                 >
                   Clear Database
                 </button>

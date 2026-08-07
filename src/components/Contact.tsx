@@ -70,7 +70,7 @@ export default function Contact({ onToggleInquiriesHub }: ContactProps) {
   return (
     <section 
       id="contact" 
-      className="py-24 px-4 sm:px-6 md:px-12 bg-[#0A0A0A] text-white border-t border-white/5 relative"
+      className="py-32 px-4 sm:px-6 md:px-12 bg-[#0A0A0A] text-white border-t border-white/[0.04] relative"
     >
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
@@ -91,8 +91,11 @@ export default function Contact({ onToggleInquiriesHub }: ContactProps) {
             </p>
 
             <div className="space-y-4 pt-4">
-              <div className="flex items-center gap-4 bg-[#161616] p-4 rounded-2xl border border-white/10 shadow-xl">
-                <div className="w-10 h-10 rounded-xl bg-black text-[#BCFF00] flex items-center justify-center font-bold">
+              <motion.div 
+                whileHover={{ x: 4 }}
+                className="flex items-center gap-4 bg-white/[0.03] backdrop-blur-xl p-4 rounded-2xl border border-white/[0.06] shadow-xl group hover:bg-white/[0.05] hover:border-white/[0.1] transition-colors"
+              >
+                <div className="w-10 h-10 rounded-xl bg-black/50 text-[#BCFF00] flex items-center justify-center font-bold border border-white/5 shadow-inner">
                   <Mail className="w-5 h-5" />
                 </div>
                 <div>
@@ -101,15 +104,18 @@ export default function Contact({ onToggleInquiriesHub }: ContactProps) {
                   </span>
                   <a 
                     href={`mailto:${PERSONAL_INFO.socials.email}`}
-                    className="font-display font-medium text-sm text-white hover:text-[#BCFF00] transition-colors"
+                    className="font-display font-medium text-sm text-white group-hover:text-[#BCFF00] transition-colors"
                   >
                     {PERSONAL_INFO.socials.email}
                   </a>
                 </div>
-              </div>
+              </motion.div>
 
-              <div className="flex items-center gap-4 bg-[#161616] p-4 rounded-2xl border border-white/10 shadow-xl">
-                <div className="w-10 h-10 rounded-xl bg-black text-[#BCFF00] flex items-center justify-center font-bold">
+              <motion.div 
+                whileHover={{ x: 4 }}
+                className="flex items-center gap-4 bg-white/[0.03] backdrop-blur-xl p-4 rounded-2xl border border-white/[0.06] shadow-xl group hover:bg-white/[0.05] hover:border-white/[0.1] transition-colors"
+              >
+                <div className="w-10 h-10 rounded-xl bg-black/50 text-[#BCFF00] flex items-center justify-center font-bold border border-white/5 shadow-inner">
                   <Sparkles className="w-4 h-4" />
                 </div>
                 <div>
@@ -120,7 +126,7 @@ export default function Contact({ onToggleInquiriesHub }: ContactProps) {
                     Accepting freelance consultancies &mdash; Q3 2026 Ready
                   </p>
                 </div>
-              </div>
+              </motion.div>
             </div>
 
             {/* Special Client Portal Link */}
@@ -140,7 +146,8 @@ export default function Contact({ onToggleInquiriesHub }: ContactProps) {
           </div>
 
           {/* Right Column Interactive Form (7/12 spanned) */}
-          <div className="lg:col-span-7 bg-[#0F0F0F] p-8 sm:p-10 rounded-3xl border border-white/10 shadow-2xl">
+          <div className="lg:col-span-7 bg-white/[0.03] backdrop-blur-xl p-8 sm:p-10 rounded-3xl border border-white/[0.06] shadow-2xl relative overflow-hidden">
+            <div className="absolute -top-32 -right-32 w-64 h-64 bg-[#BCFF00]/5 blur-[100px] rounded-full pointer-events-none" />
             <AnimatePresence mode="wait">
               {!isSuccess ? (
                 <motion.form 
@@ -174,7 +181,7 @@ export default function Contact({ onToggleInquiriesHub }: ContactProps) {
                         placeholder="John Doe"
                         value={name}
                         onChange={(e) => setName(e.target.value)}
-                        className="w-full px-4 py-3 rounded-xl bg-[#161616] border border-white/10 focus:outline-none focus:ring-1 focus:ring-[#BCFF00] focus:border-[#BCFF00] font-sans text-sm text-white placeholder-white/20 transition-all"
+                        className="w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-white/[0.06] focus:outline-none focus:ring-0 focus:border-[#BCFF00]/50 focus:shadow-[0_0_20px_rgba(188,255,0,0.08)] font-sans text-sm text-white placeholder-white/20 transition-all shadow-inner"
                         required
                       />
                     </div>
@@ -190,7 +197,7 @@ export default function Contact({ onToggleInquiriesHub }: ContactProps) {
                         placeholder="john@example.com"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        className="w-full px-4 py-3 rounded-xl bg-[#161616] border border-white/10 focus:outline-none focus:ring-1 focus:ring-[#BCFF00] focus:border-[#BCFF00] font-sans text-sm text-white placeholder-white/20 transition-all"
+                        className="w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-white/[0.06] focus:outline-none focus:ring-0 focus:border-[#BCFF00]/50 focus:shadow-[0_0_20px_rgba(188,255,0,0.08)] font-sans text-sm text-white placeholder-white/20 transition-all shadow-inner"
                         required
                       />
                     </div>
@@ -207,10 +214,10 @@ export default function Contact({ onToggleInquiriesHub }: ContactProps) {
                           key={type}
                           type="button"
                           onClick={() => setProjectType(type)}
-                          className={`px-3.5 py-2 rounded-xl text-xs font-display font-medium border transition-colors cursor-pointer ${
+                          className={`px-3.5 py-2 rounded-xl text-xs font-display font-medium border transition-all cursor-pointer ${
                             projectType === type 
-                              ? 'bg-[#BCFF00] text-black border-[#BCFF00] font-bold shadow-sm' 
-                              : 'bg-[#161616] text-white/60 border-white/10 hover:bg-[#202020]'
+                              ? 'bg-white/[0.05] text-white border-[#BCFF00]/50 shadow-[0_0_15px_rgba(188,255,0,0.1)]' 
+                              : 'bg-white/[0.02] text-white/60 border-white/[0.06] hover:bg-white/[0.04] hover:border-white/[0.1]'
                           }`}
                         >
                           {type.toUpperCase()}
@@ -230,7 +237,7 @@ export default function Contact({ onToggleInquiriesHub }: ContactProps) {
                       placeholder="Share a brief brief regarding your deliverables, milestones, tech stack or budget constraints..."
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
-                      className="w-full px-4 py-3 rounded-xl bg-[#161616] border border-white/10 focus:outline-none focus:ring-1 focus:ring-[#BCFF00] focus:border-[#BCFF00] font-sans text-sm text-white placeholder-white/20 transition-all resize-none"
+                      className="w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-white/[0.06] focus:outline-none focus:ring-0 focus:border-[#BCFF00]/50 focus:shadow-[0_0_20px_rgba(188,255,0,0.08)] font-sans text-sm text-white placeholder-white/20 transition-all resize-none shadow-inner"
                       required
                     />
                   </div>
@@ -240,7 +247,7 @@ export default function Contact({ onToggleInquiriesHub }: ContactProps) {
                     id="submit-form-button"
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full py-4 bg-[#BCFF00] text-black rounded-xl text-xs font-display font-bold tracking-widest hover:bg-white disabled:bg-neutral-800 disabled:text-white/40 transition-all cursor-pointer flex items-center justify-center gap-3 shadow-md hover:shadow-xl hover:translate-y-[-1px] active:translate-y-0"
+                    className="w-full py-4 bg-[#BCFF00] text-black rounded-xl text-xs font-display font-bold tracking-widest hover:bg-white disabled:bg-white/10 disabled:text-white/40 transition-all cursor-pointer flex items-center justify-center gap-3 shadow-md hover:shadow-[0_0_25px_rgba(188,255,0,0.3)] hover:scale-[1.02] active:scale-[0.98]"
                   >
                     {isSubmitting ? (
                       <>
@@ -258,14 +265,20 @@ export default function Contact({ onToggleInquiriesHub }: ContactProps) {
               ) : (
                 <motion.div 
                   key="success"
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  animate={{ opacity: 1, scale: 1 }}
+                  initial={{ opacity: 0, scale: 0.9, rotateX: 10 }}
+                  animate={{ opacity: 1, scale: 1, rotateX: 0 }}
                   exit={{ opacity: 0 }}
+                  transition={{ type: 'spring', damping: 25, stiffness: 300 }}
                   className="py-12 flex flex-col items-center justify-center text-center space-y-6"
                 >
-                  <div className="w-16 h-16 rounded-full bg-[#BCFF00]/10 text-[#BCFF00] flex items-center justify-center border border-[#BCFF00]/20 shadow-xl">
+                  <motion.div 
+                    initial={{ scale: 0 }}
+                    animate={{ scale: 1 }}
+                    transition={{ type: 'spring', delay: 0.2, damping: 12, stiffness: 200 }}
+                    className="w-16 h-16 rounded-full bg-[#BCFF00]/10 text-[#BCFF00] flex items-center justify-center border border-[#BCFF00]/20 shadow-[0_0_30px_rgba(188,255,0,0.15)]"
+                  >
                     <CheckCircle className="w-8 h-8" />
-                  </div>
+                  </motion.div>
                   
                   <div className="space-y-2 max-w-md">
                     <h3 className="font-display text-2xl font-black tracking-tight text-white uppercase">
