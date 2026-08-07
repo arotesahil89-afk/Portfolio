@@ -70,7 +70,7 @@ export default function Contact({ onToggleInquiriesHub }: ContactProps) {
   return (
     <section 
       id="contact" 
-      className="py-32 px-4 sm:px-6 md:px-12 bg-[#0A0A0A] text-white border-t border-white/[0.04] relative"
+      className="py-32 px-4 sm:px-6 md:px-12 bg-[#0B1220] text-[#F5F5F5] border-t border-white/[0.06] relative"
     >
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
@@ -78,7 +78,7 @@ export default function Contact({ onToggleInquiriesHub }: ContactProps) {
           {/* Left Column Description Detail Area (5/12 spanned) */}
           <div className="lg:col-span-5 space-y-8">
             <div className="space-y-2">
-              <span className="font-mono text-xs tracking-widest text-[#BCFF00] uppercase block">
+              <span className="font-mono text-xs tracking-widest text-[#E76A3C] uppercase block font-bold">
                 // GET IN TOUCH & COLLABORATE
               </span>
               <h2 className="font-display text-4xl sm:text-5xl font-black tracking-tight text-white uppercase">
@@ -86,25 +86,25 @@ export default function Contact({ onToggleInquiriesHub }: ContactProps) {
               </h2>
             </div>
             
-            <p className="text-white/50 font-sans text-sm sm:text-base leading-relaxed">
+            <p className="text-[#A8AFB8] font-sans text-sm sm:text-base leading-relaxed">
               Have an interactive layout concept, code specification, or business inquiry? Leave a message below, and I will get back to you within 24 working hours.
             </p>
 
             <div className="space-y-4 pt-4">
               <motion.div 
                 whileHover={{ x: 4 }}
-                className="flex items-center gap-4 bg-white/[0.03] backdrop-blur-xl p-4 rounded-2xl border border-white/[0.06] shadow-xl group hover:bg-white/[0.05] hover:border-white/[0.1] transition-colors"
+                className="flex items-center gap-4 bg-white/[0.03] backdrop-blur-xl p-4 rounded-2xl border border-white/[0.08] shadow-xl group hover:bg-white/[0.05] hover:border-[#E76A3C]/30 transition-colors"
               >
-                <div className="w-10 h-10 rounded-xl bg-black/50 text-[#BCFF00] flex items-center justify-center font-bold border border-white/5 shadow-inner">
+                <div className="w-10 h-10 rounded-xl bg-[#10131A] text-[#E76A3C] flex items-center justify-center font-bold border border-white/5 shadow-inner">
                   <Mail className="w-5 h-5" />
                 </div>
                 <div>
-                  <span className="text-[10px] tracking-widest font-mono text-white/30 block uppercase">
+                  <span className="text-[10px] tracking-widest font-mono text-[#A8AFB8]/40 block uppercase">
                     DIRECT MAIL SPEC
                   </span>
                   <a 
                     href={`mailto:${PERSONAL_INFO.socials.email}`}
-                    className="font-display font-medium text-sm text-white group-hover:text-[#BCFF00] transition-colors"
+                    className="font-display font-medium text-sm text-white group-hover:text-[#FF8A4C] transition-colors"
                   >
                     {PERSONAL_INFO.socials.email}
                   </a>
@@ -113,13 +113,13 @@ export default function Contact({ onToggleInquiriesHub }: ContactProps) {
 
               <motion.div 
                 whileHover={{ x: 4 }}
-                className="flex items-center gap-4 bg-white/[0.03] backdrop-blur-xl p-4 rounded-2xl border border-white/[0.06] shadow-xl group hover:bg-white/[0.05] hover:border-white/[0.1] transition-colors"
+                className="flex items-center gap-4 bg-white/[0.03] backdrop-blur-xl p-4 rounded-2xl border border-white/[0.08] shadow-xl group hover:bg-white/[0.05] hover:border-[#E76A3C]/30 transition-colors"
               >
-                <div className="w-10 h-10 rounded-xl bg-black/50 text-[#BCFF00] flex items-center justify-center font-bold border border-white/5 shadow-inner">
+                <div className="w-10 h-10 rounded-xl bg-[#10131A] text-[#E76A3C] flex items-center justify-center font-bold border border-white/5 shadow-inner">
                   <Sparkles className="w-4 h-4" />
                 </div>
                 <div>
-                  <span className="text-[10px] tracking-widest font-mono text-white/30 block uppercase">
+                  <span className="text-[10px] tracking-widest font-mono text-[#A8AFB8]/40 block uppercase">
                     AVAILABILITY SLATE
                   </span>
                   <p className="font-display font-medium text-sm text-white uppercase">
@@ -134,20 +134,20 @@ export default function Contact({ onToggleInquiriesHub }: ContactProps) {
               <button
                 type="button"
                 onClick={onToggleInquiriesHub}
-                className="inline-flex items-center gap-2 text-xs font-mono tracking-wider text-white/60 hover:text-[#BCFF00] transition-colors bg-[#161616] hover:bg-[#202020] px-4 py-2 rounded-xl border border-white/10 shadow-md cursor-pointer whitespace-nowrap"
+                className="inline-flex items-center gap-2 text-xs font-mono tracking-wider text-[#A8AFB8] hover:text-[#FF8A4C] transition-colors bg-[#171C2E] hover:bg-white/[0.08] px-4 py-2 rounded-xl border border-white/10 shadow-md cursor-pointer whitespace-nowrap"
               >
-                <FolderLock className="w-3.5 h-3.5" />
+                <FolderLock className="w-3.5 h-3.5 text-[#E76A3C]" />
                 <span>Sahil&apos;s Inquiries Dashboard [Admin View]</span>
               </button>
-              <p className="text-[10px] text-white/30 font-mono mt-2 ml-1">
+              <p className="text-[10px] text-[#A8AFB8]/40 font-mono mt-2 ml-1">
                 *Mock/sandbox admin panel powered by localStorage to browse submissions locally.
               </p>
             </div>
           </div>
 
           {/* Right Column Interactive Form (7/12 spanned) */}
-          <div className="lg:col-span-7 bg-white/[0.03] backdrop-blur-xl p-8 sm:p-10 rounded-3xl border border-white/[0.06] shadow-2xl relative overflow-hidden">
-            <div className="absolute -top-32 -right-32 w-64 h-64 bg-[#BCFF00]/5 blur-[100px] rounded-full pointer-events-none" />
+          <div className="lg:col-span-7 bg-white/[0.03] backdrop-blur-xl p-8 sm:p-10 rounded-3xl border border-white/[0.08] shadow-2xl relative overflow-hidden">
+            <div className="absolute -top-32 -right-32 w-64 h-64 bg-[#E76A3C]/10 blur-[100px] rounded-full pointer-events-none" />
             <AnimatePresence mode="wait">
               {!isSuccess ? (
                 <motion.form 
@@ -172,7 +172,7 @@ export default function Contact({ onToggleInquiriesHub }: ContactProps) {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     {/* Name Input */}
                     <div className="space-y-2">
-                      <label htmlFor="name" className="text-xs font-display font-semibold text-white/60 tracking-wider uppercase block">
+                      <label htmlFor="name" className="text-xs font-display font-semibold text-[#A8AFB8] tracking-wider uppercase block">
                         Your Name
                       </label>
                       <input
@@ -181,14 +181,14 @@ export default function Contact({ onToggleInquiriesHub }: ContactProps) {
                         placeholder="John Doe"
                         value={name}
                         onChange={(e) => setName(e.target.value)}
-                        className="w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-white/[0.06] focus:outline-none focus:ring-0 focus:border-[#BCFF00]/50 focus:shadow-[0_0_20px_rgba(188,255,0,0.08)] font-sans text-sm text-white placeholder-white/20 transition-all shadow-inner"
+                        className="w-full px-4 py-3 rounded-xl bg-[#10131A] border border-white/[0.08] focus:outline-none focus:ring-0 focus:border-[#E76A3C] focus:shadow-[0_0_20px_rgba(231,106,60,0.15)] font-sans text-sm text-white placeholder-white/20 transition-all shadow-inner"
                         required
                       />
                     </div>
 
                     {/* Email Input */}
                     <div className="space-y-2">
-                      <label htmlFor="email" className="text-xs font-display font-semibold text-white/60 tracking-wider uppercase block">
+                      <label htmlFor="email" className="text-xs font-display font-semibold text-[#A8AFB8] tracking-wider uppercase block">
                         Email Address
                       </label>
                       <input
@@ -197,7 +197,7 @@ export default function Contact({ onToggleInquiriesHub }: ContactProps) {
                         placeholder="john@example.com"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        className="w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-white/[0.06] focus:outline-none focus:ring-0 focus:border-[#BCFF00]/50 focus:shadow-[0_0_20px_rgba(188,255,0,0.08)] font-sans text-sm text-white placeholder-white/20 transition-all shadow-inner"
+                        className="w-full px-4 py-3 rounded-xl bg-[#10131A] border border-white/[0.08] focus:outline-none focus:ring-0 focus:border-[#E76A3C] focus:shadow-[0_0_20px_rgba(231,106,60,0.15)] font-sans text-sm text-white placeholder-white/20 transition-all shadow-inner"
                         required
                       />
                     </div>
@@ -205,7 +205,7 @@ export default function Contact({ onToggleInquiriesHub }: ContactProps) {
 
                   {/* Project Type Chips Selector */}
                   <div className="space-y-3">
-                    <span className="text-xs font-display font-semibold text-white/60 tracking-wider uppercase block">
+                    <span className="text-xs font-display font-semibold text-[#A8AFB8] tracking-wider uppercase block">
                       Scope of Collaboration
                     </span>
                     <div className="flex flex-wrap gap-2">
@@ -216,8 +216,8 @@ export default function Contact({ onToggleInquiriesHub }: ContactProps) {
                           onClick={() => setProjectType(type)}
                           className={`px-3.5 py-2 rounded-xl text-xs font-display font-medium border transition-all cursor-pointer ${
                             projectType === type 
-                              ? 'bg-white/[0.05] text-white border-[#BCFF00]/50 shadow-[0_0_15px_rgba(188,255,0,0.1)]' 
-                              : 'bg-white/[0.02] text-white/60 border-white/[0.06] hover:bg-white/[0.04] hover:border-white/[0.1]'
+                              ? 'bg-[#E76A3C]/15 text-white border-[#E76A3C]/50 shadow-[0_0_15px_rgba(231,106,60,0.2)]' 
+                              : 'bg-[#10131A] text-[#A8AFB8] border-white/[0.06] hover:bg-white/[0.04] hover:border-white/[0.1]'
                           }`}
                         >
                           {type.toUpperCase()}
@@ -228,7 +228,7 @@ export default function Contact({ onToggleInquiriesHub }: ContactProps) {
 
                   {/* Message Input */}
                   <div className="space-y-2">
-                    <label htmlFor="message" className="text-xs font-display font-semibold text-white/60 tracking-wider uppercase block">
+                    <label htmlFor="message" className="text-xs font-display font-semibold text-[#A8AFB8] tracking-wider uppercase block">
                       Project Specifications
                     </label>
                     <textarea
@@ -237,7 +237,7 @@ export default function Contact({ onToggleInquiriesHub }: ContactProps) {
                       placeholder="Share a brief brief regarding your deliverables, milestones, tech stack or budget constraints..."
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
-                      className="w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-white/[0.06] focus:outline-none focus:ring-0 focus:border-[#BCFF00]/50 focus:shadow-[0_0_20px_rgba(188,255,0,0.08)] font-sans text-sm text-white placeholder-white/20 transition-all resize-none shadow-inner"
+                      className="w-full px-4 py-3 rounded-xl bg-[#10131A] border border-white/[0.08] focus:outline-none focus:ring-0 focus:border-[#E76A3C] focus:shadow-[0_0_20px_rgba(231,106,60,0.15)] font-sans text-sm text-white placeholder-white/20 transition-all resize-none shadow-inner"
                       required
                     />
                   </div>
@@ -247,11 +247,11 @@ export default function Contact({ onToggleInquiriesHub }: ContactProps) {
                     id="submit-form-button"
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full py-4 bg-[#BCFF00] text-black rounded-xl text-xs font-display font-bold tracking-widest hover:bg-white disabled:bg-white/10 disabled:text-white/40 transition-all cursor-pointer flex items-center justify-center gap-3 shadow-md hover:shadow-[0_0_25px_rgba(188,255,0,0.3)] hover:scale-[1.02] active:scale-[0.98]"
+                    className="w-full py-4 bg-gradient-to-r from-[#E76A3C] to-[#FF8A4C] hover:from-[#FF8A4C] hover:to-[#E76A3C] text-white rounded-xl text-xs font-display font-bold tracking-widest disabled:bg-white/10 disabled:text-white/40 transition-all cursor-pointer flex items-center justify-center gap-3 shadow-[0_0_25px_rgba(231,106,60,0.35)] hover:scale-[1.02] active:scale-[0.98]"
                   >
                     {isSubmitting ? (
                       <>
-                        <Loader2 className="w-4 h-4 animate-spin text-black" />
+                        <Loader2 className="w-4 h-4 animate-spin text-white" />
                         <span>PROCESSING INQUIRY...</span>
                       </>
                     ) : (
@@ -275,7 +275,7 @@ export default function Contact({ onToggleInquiriesHub }: ContactProps) {
                     initial={{ scale: 0 }}
                     animate={{ scale: 1 }}
                     transition={{ type: 'spring', delay: 0.2, damping: 12, stiffness: 200 }}
-                    className="w-16 h-16 rounded-full bg-[#BCFF00]/10 text-[#BCFF00] flex items-center justify-center border border-[#BCFF00]/20 shadow-[0_0_30px_rgba(188,255,0,0.15)]"
+                    className="w-16 h-16 rounded-full bg-[#E76A3C]/10 text-[#FF8A4C] flex items-center justify-center border border-[#E76A3C]/30 shadow-[0_0_30px_rgba(231,106,60,0.25)]"
                   >
                     <CheckCircle className="w-8 h-8" />
                   </motion.div>
@@ -284,7 +284,7 @@ export default function Contact({ onToggleInquiriesHub }: ContactProps) {
                     <h3 className="font-display text-2xl font-black tracking-tight text-white uppercase">
                       Transmission Successful!
                     </h3>
-                    <p className="text-white/50 font-sans text-sm leading-relaxed">
+                    <p className="text-[#A8AFB8] font-sans text-sm leading-relaxed">
                       Thank you. Your project brief has been added to our localized local file ledger database successfully. Sahil will follow up with you shortly.
                     </p>
                   </div>
@@ -294,7 +294,7 @@ export default function Contact({ onToggleInquiriesHub }: ContactProps) {
                       setIsSuccess(false);
                       setErrorMessage('');
                     }}
-                    className="px-6 py-3 bg-[#BCFF00] text-black text-xs font-display font-bold tracking-widest rounded-xl hover:bg-white transition-colors flex items-center gap-2 cursor-pointer shadow-md"
+                    className="px-6 py-3 bg-gradient-to-r from-[#E76A3C] to-[#FF8A4C] hover:from-[#FF8A4C] hover:to-[#E76A3C] text-white text-xs font-display font-bold tracking-widest rounded-xl transition-all flex items-center gap-2 cursor-pointer shadow-md"
                   >
                     <span>SUBMIT ANOTHER BRIEF</span>
                     <ArrowRight className="w-3.5 h-3.5" />

@@ -123,10 +123,11 @@ export default function CustomCursor() {
           width: 8,
           height: 8,
           borderRadius: '50%',
-          backgroundColor: '#BCFF00',
+          backgroundColor: '#E76A3C',
           opacity: isVisible ? 1 : 0,
           transition: 'opacity 0.3s ease',
           willChange: 'transform',
+          boxShadow: '0 0 10px #E76A3C',
         }}
       />
       {/* Ring */}
@@ -137,7 +138,7 @@ export default function CustomCursor() {
           width: 40,
           height: 40,
           borderRadius: '50%',
-          border: `1.5px solid ${isHovering ? '#BCFF00' : 'rgba(255,255,255,0.2)'}`,
+          border: `1.5px solid ${isHovering ? '#FF8A4C' : 'rgba(255,255,255,0.25)'}`,
           opacity: isVisible ? (isHovering ? 0.8 : 0.4) : 0,
           transition: 'opacity 0.3s ease, border-color 0.3s ease',
           willChange: 'transform',

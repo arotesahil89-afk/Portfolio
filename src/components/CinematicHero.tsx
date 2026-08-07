@@ -153,7 +153,7 @@ export default function CinematicHero({ frames }: CinematicHeroProps) {
   return (
     <div ref={containerRef} id="hero" className="relative w-full" style={{ height: '500vh' }}>
       {/* Sticky viewport container */}
-      <div className="sticky top-0 left-0 w-full h-screen overflow-hidden bg-[#0A0A0A]">
+      <div className="sticky top-0 left-0 w-full h-screen overflow-hidden bg-[#0B1220]">
 
         {/* Canvas — absolute positioned, fills the sticky container */}
         <canvas
@@ -161,9 +161,9 @@ export default function CinematicHero({ frames }: CinematicHeroProps) {
           className="absolute inset-0 w-full h-full"
         />
 
-        {/* Subtle vignette for text readability — very light so frames show through */}
+        {/* Subtle vignette for text readability — navy tint */}
         <div className="absolute inset-0 pointer-events-none" style={{
-          background: 'radial-gradient(ellipse at center, transparent 40%, rgba(10,10,10,0.4) 100%)'
+          background: 'radial-gradient(ellipse at center, transparent 40%, rgba(11,18,32,0.6) 100%)'
         }} />
 
         {/* Overlay: Intro (0%–15%) */}
@@ -172,14 +172,14 @@ export default function CinematicHero({ frames }: CinematicHeroProps) {
             className="absolute inset-0 z-10 flex flex-col items-center justify-center pointer-events-none"
             style={{ opacity: introOpacity, transform: `translateY(${parallaxY(0.07)}px)` }}
           >
-            <h1 className="font-display text-5xl sm:text-6xl md:text-8xl lg:text-9xl font-black text-white tracking-tighter uppercase mb-6 text-center leading-none drop-shadow-2xl">
+            <h1 className="font-display text-5xl sm:text-6xl md:text-8xl lg:text-9xl font-black text-[#F5F5F5] tracking-tighter uppercase mb-6 text-center leading-none drop-shadow-2xl">
               Sahil
             </h1>
-            <h1 className="font-display text-5xl sm:text-6xl md:text-8xl lg:text-9xl font-black text-white tracking-tighter uppercase mb-6 text-center leading-none drop-shadow-2xl">
+            <h1 className="font-display text-5xl sm:text-6xl md:text-8xl lg:text-9xl font-black text-[#F5F5F5] tracking-tighter uppercase mb-6 text-center leading-none drop-shadow-2xl">
               Arote
             </h1>
-            <div className="glass px-6 py-2.5 rounded-full">
-              <span className="font-mono text-[#BCFF00] tracking-widest text-xs sm:text-sm uppercase">
+            <div className="glass px-6 py-2.5 rounded-full border border-[#E76A3C]/30 shadow-[0_0_20px_rgba(231,106,60,0.15)]">
+              <span className="font-mono text-[#FF8A4C] tracking-widest text-xs sm:text-sm uppercase font-bold">
                 Creative Developer
               </span>
             </div>
@@ -192,7 +192,7 @@ export default function CinematicHero({ frames }: CinematicHeroProps) {
             className="absolute inset-0 z-10 flex items-center justify-center pointer-events-none px-6"
             style={{ opacity: statementOpacity, transform: `translateY(${parallaxY(0.25)}px)` }}
           >
-            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-light italic text-white/90 text-center max-w-4xl leading-tight drop-shadow-xl">
+            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-light italic text-[#F5F5F5]/90 text-center max-w-4xl leading-tight drop-shadow-xl">
               Building scalable products.
             </h2>
           </div>
@@ -204,7 +204,7 @@ export default function CinematicHero({ frames }: CinematicHeroProps) {
             className="absolute inset-0 z-10 flex flex-col items-center justify-center pointer-events-none px-4"
             style={{ opacity: stackOpacity, transform: `translateY(${parallaxY(0.45)}px)` }}
           >
-            <h2 className="font-display text-3xl sm:text-4xl md:text-6xl font-bold text-white mb-8 sm:mb-10 text-center uppercase tracking-tight drop-shadow-xl">
+            <h2 className="font-display text-3xl sm:text-4xl md:text-6xl font-bold text-[#F5F5F5] mb-8 sm:mb-10 text-center uppercase tracking-tight drop-shadow-xl">
               Full Stack Engineer
             </h2>
             <div className="flex flex-wrap justify-center gap-3 max-w-2xl">
@@ -214,7 +214,7 @@ export default function CinematicHero({ frames }: CinematicHeroProps) {
                   initial={{ opacity: 0, scale: 0.8, y: 10 }}
                   animate={{ opacity: stackOpacity, scale: 1, y: 0 }}
                   transition={{ delay: i * 0.08, duration: 0.4, ease: 'easeOut' }}
-                  className="glass px-5 py-3 rounded-full text-white/90 font-sans text-sm sm:text-base"
+                  className="glass px-5 py-3 rounded-full text-[#F5F5F5]/90 font-sans text-sm sm:text-base border border-white/[0.08]"
                 >
                   {tech}
                 </motion.div>
@@ -229,10 +229,10 @@ export default function CinematicHero({ frames }: CinematicHeroProps) {
             className="absolute inset-0 z-10 flex items-center justify-center pointer-events-none px-4"
             style={{ opacity: taglineOpacity, transform: `translateY(${parallaxY(0.65)}px)` }}
           >
-            <h2 className="font-display text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-black text-white text-center flex gap-3 sm:gap-4 md:gap-6 flex-wrap justify-center uppercase tracking-tight drop-shadow-xl">
+            <h2 className="font-display text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-black text-[#F5F5F5] text-center flex gap-3 sm:gap-4 md:gap-6 flex-wrap justify-center uppercase tracking-tight drop-shadow-xl">
               <span>I design.</span>
               <span>I build.</span>
-              <span className="text-[#BCFF00]">I optimize.</span>
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#E76A3C] to-[#FF8A4C]">I optimize.</span>
             </h2>
           </div>
         )}
@@ -243,16 +243,16 @@ export default function CinematicHero({ frames }: CinematicHeroProps) {
             className="absolute inset-0 z-10 flex flex-col items-center justify-end pb-20 sm:pb-24 pointer-events-none"
             style={{ opacity: outroOpacity }}
           >
-            <div className="glass-strong px-8 py-6 rounded-3xl flex flex-col items-center gap-4">
-              <span className="font-mono text-white/60 tracking-widest uppercase text-xs sm:text-sm text-center">
+            <div className="glass-strong px-8 py-6 rounded-3xl flex flex-col items-center gap-4 border border-white/[0.1]">
+              <span className="font-mono text-[#A8AFB8] tracking-widest uppercase text-xs sm:text-sm text-center">
                 Scroll to explore my work
               </span>
               <motion.div
                 animate={{ y: [0, 8, 0] }}
                 transition={{ repeat: Infinity, duration: 1.5, ease: 'easeInOut' }}
-                className="w-10 h-10 rounded-full border border-[#BCFF00]/30 flex items-center justify-center bg-[#BCFF00]/5"
+                className="w-10 h-10 rounded-full border border-[#E76A3C]/40 flex items-center justify-center bg-[#E76A3C]/10 text-[#FF8A4C] shadow-[0_0_15px_rgba(231,106,60,0.2)]"
               >
-                <ArrowDown className="w-5 h-5 text-[#BCFF00]" />
+                <ArrowDown className="w-5 h-5" />
               </motion.div>
             </div>
           </div>
@@ -261,7 +261,7 @@ export default function CinematicHero({ frames }: CinematicHeroProps) {
         {/* Scroll progress line */}
         <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-white/[0.04] z-20">
           <div
-            className="h-full bg-[#BCFF00]/50"
+            className="h-full bg-gradient-to-r from-[#E76A3C] to-[#FF8A4C] shadow-[0_0_10px_#E76A3C]"
             style={{ width: `${currentProgress * 100}%`, transition: 'none' }}
           />
         </div>

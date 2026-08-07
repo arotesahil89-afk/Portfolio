@@ -64,7 +64,7 @@ export default function Header({ onScrollToSection, activeSection }: HeaderProps
             id="nav-container"
             className={`flex items-center justify-between rounded-2xl py-3 px-6 transition-all duration-500 ${
               isScrolled
-                ? 'bg-[#0F0F0F]/80 backdrop-blur-2xl border border-white/[0.06] shadow-2xl shadow-black/20'
+                ? 'bg-[#0B1220]/85 backdrop-blur-2xl border border-white/[0.08] shadow-2xl shadow-black/40'
                 : 'bg-transparent border border-transparent'
             }`}
           >
@@ -74,11 +74,11 @@ export default function Header({ onScrollToSection, activeSection }: HeaderProps
               onClick={() => handleNavClick('hero')}
               className="flex items-center gap-3 group text-left text-white"
             >
-              <div className="w-9 h-9 bg-[#BCFF00] rounded-lg flex items-center justify-center font-display font-bold text-black text-lg tracking-wider transition-all duration-300 md:group-hover:scale-110 md:group-hover:rotate-3">
+              <div className="w-9 h-9 bg-gradient-to-br from-[#E76A3C] to-[#FF8A4C] rounded-lg flex items-center justify-center font-display font-bold text-white text-lg tracking-wider transition-all duration-300 md:group-hover:scale-110 md:group-hover:rotate-3 shadow-md">
                 SA
               </div>
               <span className="font-display font-bold text-white text-sm tracking-widest hidden sm:inline-block">
-                DESIGN BY <span className="text-[#BCFF00] group-hover:text-white transition-colors duration-300">SAHIL AROTE</span>
+                DESIGN BY <span className="text-[#E76A3C] group-hover:text-[#FF8A4C] transition-colors duration-300">SAHIL AROTE</span>
               </span>
               <span className="font-display font-bold text-white text-sm tracking-widest sm:hidden">
                 SAHIL
@@ -86,7 +86,7 @@ export default function Header({ onScrollToSection, activeSection }: HeaderProps
             </button>
 
             {/* Center Navigation — Desktop */}
-            <nav id="navbar-links" className="hidden md:flex items-center gap-1 text-xs font-display font-medium tracking-widest text-white/40">
+            <nav id="navbar-links" className="hidden md:flex items-center gap-1 text-xs font-display font-medium tracking-widest text-[#A8AFB8]/60">
               {navItems.map((item, index) => {
                 const isActive = activeSection === item.id;
                 return (
@@ -96,15 +96,15 @@ export default function Header({ onScrollToSection, activeSection }: HeaderProps
                       onClick={() => handleNavClick(item.id)}
                       className={`relative py-2 px-3 rounded-lg transition-all duration-300 uppercase ${
                         isActive
-                          ? 'text-[#BCFF00] font-bold'
-                          : 'hover:text-white/80 hover:bg-white/[0.03]'
+                          ? 'text-[#FF8A4C] font-bold'
+                          : 'hover:text-white hover:bg-white/[0.05]'
                       }`}
                     >
                       {item.label}
                       {isActive && (
                         <motion.span
                           layoutId="active-nav-indicator"
-                          className="absolute -bottom-0.5 left-1/2 -translate-x-1/2 w-1 h-1 bg-[#BCFF00] rounded-full"
+                          className="absolute -bottom-0.5 left-1/2 -translate-x-1/2 w-1.5 h-1.5 bg-[#E76A3C] rounded-full shadow-[0_0_8px_#E76A3C]"
                           transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                         />
                       )}
@@ -120,7 +120,7 @@ export default function Header({ onScrollToSection, activeSection }: HeaderProps
               <button
                 onClick={() => handleNavClick('contact')}
                 id="hire-me-button"
-                className="hidden md:flex px-5 py-2.5 rounded-xl text-xs font-display font-medium tracking-widest text-[#BCFF00] border border-[#BCFF00]/40 hover:bg-[#BCFF00] hover:text-black transition-all duration-300 items-center gap-2 group ripple-button"
+                className="hidden md:flex px-5 py-2.5 rounded-xl text-xs font-display font-medium tracking-widest text-[#FF8A4C] border border-[#E76A3C]/40 hover:bg-gradient-to-r hover:from-[#E76A3C] hover:to-[#FF8A4C] hover:text-white hover:border-transparent transition-all duration-300 items-center gap-2 group ripple-button shadow-[0_0_15px_rgba(231,106,60,0.15)]"
               >
                 <span>HIRE ME</span>
                 <motion.span
@@ -174,7 +174,7 @@ export default function Header({ onScrollToSection, activeSection }: HeaderProps
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-40 bg-[#0A0A0A]/95 backdrop-blur-2xl md:hidden flex flex-col items-center justify-center"
+            className="fixed inset-0 z-40 bg-[#0B1220]/95 backdrop-blur-2xl md:hidden flex flex-col items-center justify-center"
             onClick={() => setMobileMenuOpen(false)}
           >
             <nav className="flex flex-col items-center gap-2">
@@ -193,8 +193,8 @@ export default function Header({ onScrollToSection, activeSection }: HeaderProps
                     }}
                     className={`text-2xl font-display font-bold tracking-widest uppercase py-3 px-8 rounded-2xl transition-all duration-300 ${
                       isActive
-                        ? 'text-[#BCFF00] bg-[#BCFF00]/5'
-                        : 'text-white/50 hover:text-white hover:bg-white/[0.03]'
+                        ? 'text-[#FF8A4C] bg-[#E76A3C]/10 border border-[#E76A3C]/20'
+                        : 'text-[#A8AFB8] hover:text-white hover:bg-white/[0.05]'
                     }`}
                   >
                     {item.label}
@@ -212,7 +212,7 @@ export default function Header({ onScrollToSection, activeSection }: HeaderProps
                   e.stopPropagation();
                   handleNavClick('contact');
                 }}
-                className="mt-6 px-8 py-4 rounded-2xl bg-[#BCFF00] text-black font-display font-bold text-sm tracking-widest flex items-center gap-3"
+                className="mt-6 px-8 py-4 rounded-2xl bg-gradient-to-r from-[#E76A3C] to-[#FF8A4C] text-white font-display font-bold text-sm tracking-widest flex items-center gap-3 shadow-[0_0_20px_rgba(231,106,60,0.3)]"
               >
                 HIRE ME
                 <ArrowUpRight className="w-4 h-4" />

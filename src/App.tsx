@@ -83,7 +83,7 @@ export default function App() {
   };
 
   return (
-    <div className="bg-[#0A0A0A] text-white min-h-screen font-sans flex flex-col justify-between">
+    <div className="bg-[#0B1220] text-[#F5F5F5] min-h-screen font-sans flex flex-col justify-between">
       {/* Custom Cursor — desktop only */}
       <CustomCursor />
 
@@ -119,7 +119,7 @@ export default function App() {
       </main>
 
       {/* Premium Footer */}
-      <footer className="bg-[#0A0A0A] text-white py-16 px-4 sm:px-6 md:px-12 relative">
+      <footer className="bg-[#0B1220] text-white py-16 px-4 sm:px-6 md:px-12 relative border-t border-white/[0.06]">
         {/* Gradient separator */}
         <div className="gradient-separator mb-12" />
 
@@ -132,10 +132,10 @@ export default function App() {
             transition={{ duration: 0.6 }}
             className="flex items-center gap-4"
           >
-            <div className="w-9 h-9 bg-[#BCFF00] text-black rounded-lg flex items-center justify-center font-display font-extrabold text-sm tracking-wider">
+            <div className="w-9 h-9 bg-gradient-to-br from-[#E76A3C] to-[#FF8A4C] text-white rounded-lg flex items-center justify-center font-display font-extrabold text-sm tracking-wider shadow-md">
               SA
             </div>
-            <p className="text-xs text-white/30 font-mono tracking-wider uppercase">
+            <p className="text-xs text-[#A8AFB8]/40 font-mono tracking-wider uppercase">
               &copy; {new Date().getFullYear()} SAHIL AROTE. DESIGNED &amp; ENGINEERED FROM INTEGRITY.
             </p>
           </motion.div>
@@ -159,7 +159,7 @@ export default function App() {
                 href={href}
                 target={href.startsWith('mailto') ? undefined : '_blank'}
                 rel={href.startsWith('mailto') ? undefined : 'noreferrer'}
-                className="w-10 h-10 rounded-full glass flex items-center justify-center text-white/50 hover:text-[#BCFF00] hover:border-[#BCFF00]/30 transition-all duration-300"
+                className="w-10 h-10 rounded-full glass flex items-center justify-center text-[#A8AFB8] hover:text-[#FF8A4C] hover:border-[#E76A3C]/40 transition-all duration-300"
                 title={title}
                 whileHover={{ y: -3, scale: 1.05 }}
                 transition={{ type: 'spring', stiffness: 400, damping: 20 }}
@@ -177,11 +177,11 @@ export default function App() {
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.2 }}
           id="credit-container"
-          className="max-w-7xl mx-auto mt-10 pt-8 text-center flex justify-center items-center gap-1.5 text-[10px] text-white/20 font-mono tracking-widest uppercase"
+          className="max-w-7xl mx-auto mt-10 pt-8 text-center flex justify-center items-center gap-1.5 text-[10px] text-[#A8AFB8]/30 font-mono tracking-widest uppercase"
         >
           <div className="gradient-separator w-full absolute left-0 right-0" style={{ marginTop: '-2rem' }} />
           <span>COMPILED WITH</span>
-          <Heart className="w-3 h-3 text-[#BCFF00] fill-current animate-pulse" />
+          <Heart className="w-3 h-3 text-[#E76A3C] fill-current animate-pulse" />
           <span>IN INDIA</span>
         </motion.div>
       </footer>
@@ -193,7 +193,7 @@ export default function App() {
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.8 }}
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          className="fixed bottom-6 right-6 w-11 h-11 rounded-full bg-[#BCFF00] hover:bg-white text-black transition-all flex items-center justify-center shadow-lg hover:scale-110 z-40"
+          className="fixed bottom-6 right-6 w-11 h-11 rounded-full bg-gradient-to-r from-[#E76A3C] to-[#FF8A4C] hover:from-[#FF8A4C] hover:to-[#E76A3C] text-white transition-all flex items-center justify-center shadow-[0_0_20px_rgba(231,106,60,0.35)] hover:scale-110 z-40"
           title="Scroll to Top"
           whileHover={{ y: -2 }}
         >

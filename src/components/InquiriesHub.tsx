@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Inquiry } from '../types';
-import { X, Trash2, CheckCircle, RefreshCw, Archive, FolderOpen, ExternalLink, Download } from 'lucide-react';
+import { X, Trash2, CheckCircle, RefreshCw, Archive, FolderOpen, Download } from 'lucide-react';
 
 interface InquiriesHubProps {
   isOpen: boolean;
@@ -101,28 +101,28 @@ export default function InquiriesHub({ isOpen, onClose }: InquiriesHubProps) {
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ type: 'spring', damping: 30, stiffness: 280 }}
-            className="w-full max-w-xl md:max-w-2xl bg-[#0F0F0F]/95 backdrop-blur-2xl text-white h-full shadow-2xl flex flex-col justify-between border-l border-white/[0.06]"
+            className="w-full max-w-xl md:max-w-2xl bg-[#0B1220]/95 backdrop-blur-2xl text-white h-full shadow-2xl flex flex-col justify-between border-l border-white/[0.08]"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header Block inside Drawer */}
-            <div id="hub-header" className="p-6 md:p-8 border-b border-white/[0.06] flex items-center justify-between bg-transparent relative">
+            <div id="hub-header" className="p-6 md:p-8 border-b border-white/[0.08] flex items-center justify-between bg-transparent relative">
               <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent pointer-events-none" />
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-black text-[#BCFF00] flex items-center justify-center font-bold">
+                <div className="w-10 h-10 rounded-xl bg-[#10131A] text-[#FF8A4C] flex items-center justify-center font-bold border border-white/5">
                   <FolderOpen className="w-5 h-5" />
                 </div>
                 <div>
                   <h3 className="font-display font-black text-white text-lg sm:text-xl uppercase">
                     Inquiries Hub
                   </h3>
-                  <p className="font-mono text-[10px] text-[#BCFF00] tracking-wider uppercase mt-0.5">
+                  <p className="font-mono text-[10px] text-[#FF8A4C] tracking-wider uppercase mt-0.5 font-bold">
                     // LOCAL STORAGE DATALAKE LEDGER
                   </p>
                 </div>
               </div>
               <button 
                 onClick={onClose}
-                className="w-9 h-9 border border-white/20 hover:bg-[#BCFF00] hover:text-black transition-all duration-300 text-white rounded-full flex items-center justify-center cursor-pointer"
+                className="w-9 h-9 border border-white/20 hover:bg-[#E76A3C] hover:text-white transition-all duration-300 text-white rounded-full flex items-center justify-center cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -134,7 +134,7 @@ export default function InquiriesHub({ isOpen, onClose }: InquiriesHubProps) {
                 inquiries.map((inq) => (
                   <div 
                     key={inq.id} 
-                    className="p-6 bg-white/[0.03] backdrop-blur-xl rounded-3xl border border-white/[0.06] relative group space-y-4 shadow-xl hover:bg-white/[0.05] hover:border-[#BCFF00]/30 hover:shadow-[0_0_30px_rgba(188,255,0,0.06)] transition-all duration-300"
+                    className="p-6 bg-white/[0.03] backdrop-blur-xl rounded-3xl border border-white/[0.08] relative group space-y-4 shadow-xl hover:bg-white/[0.05] hover:border-[#E76A3C]/30 hover:shadow-[0_0_30px_rgba(231,106,60,0.12)] transition-all duration-300"
                   >
                     {/* Top details */}
                     <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
@@ -144,7 +144,7 @@ export default function InquiriesHub({ isOpen, onClose }: InquiriesHubProps) {
                         </h4>
                         <a 
                           href={`mailto:${inq.email}`} 
-                          className="font-mono text-xs text-white/40 hover:text-[#BCFF00] transition-colors inline-block"
+                          className="font-mono text-xs text-[#A8AFB8]/60 hover:text-[#FF8A4C] transition-colors inline-block"
                         >
                           {inq.email}
                         </a>
@@ -153,14 +153,14 @@ export default function InquiriesHub({ isOpen, onClose }: InquiriesHubProps) {
                         {/* Status badges */}
                         <span className={`px-2.5 py-1 text-[9px] font-mono tracking-widest font-bold rounded-md border uppercase ${
                           inq.status === 'new' 
-                            ? 'bg-[#BCFF00]/10 text-[#BCFF00] border-[#BCFF00]/20' 
+                            ? 'bg-[#E76A3C]/15 text-[#FF8A4C] border-[#E76A3C]/30' 
                             : inq.status === 'replied'
-                            ? 'bg-emerald-900/30 text-emerald-400 border-emerald-500/10'
+                            ? 'bg-emerald-900/30 text-emerald-400 border-emerald-500/20'
                             : 'bg-neutral-800 text-neutral-400 border-neutral-700'
                         }`}>
                           {inq.status}
                         </span>
-                        <span className="text-[10px] text-white/30 font-mono">
+                        <span className="text-[10px] text-[#A8AFB8]/40 font-mono">
                           {inq.date}
                         </span>
                       </div>
@@ -168,13 +168,13 @@ export default function InquiriesHub({ isOpen, onClose }: InquiriesHubProps) {
 
                     {/* Scope Project Type Tag */}
                     <div>
-                      <span className="text-[9px] font-mono tracking-widest font-bold uppercase bg-black text-[#BCFF00] py-1 px-2.5 rounded-md border border-white/5 shadow-xs">
+                      <span className="text-[9px] font-mono tracking-widest font-bold uppercase bg-[#10131A] text-[#FF8A4C] py-1 px-2.5 rounded-md border border-white/5 shadow-xs">
                         SCOPE: {inq.projectType.toUpperCase()}
                       </span>
                     </div>
 
                     {/* Message Details */}
-                    <p className="text-white/75 text-xs sm:text-sm leading-relaxed bg-[#0A0A0A] p-4 rounded-xl border border-white/5 whitespace-pre-wrap font-sans">
+                    <p className="text-[#F5F5F5]/85 text-xs sm:text-sm leading-relaxed bg-[#10131A] p-4 rounded-xl border border-white/5 whitespace-pre-wrap font-sans">
                       {inq.message}
                     </p>
 
@@ -184,7 +184,7 @@ export default function InquiriesHub({ isOpen, onClose }: InquiriesHubProps) {
                         <button
                           onClick={() => updateStatus(inq.id, 'replied')}
                           title="Mark as Replied"
-                          className="p-2 text-emerald-400 hover:bg-emerald-950/40 border border-emerald-500/20 rounded-lg text-xs font-mono font-medium flex items-center gap-1.5 cursor-pointer bg-[#0A0A0A]"
+                          className="p-2 text-emerald-400 hover:bg-emerald-950/40 border border-emerald-500/20 rounded-lg text-xs font-mono font-medium flex items-center gap-1.5 cursor-pointer bg-[#10131A]"
                         >
                           <CheckCircle className="w-3.5 h-3.5" />
                           <span className="hidden sm:inline">Mark Replied</span>
@@ -194,7 +194,7 @@ export default function InquiriesHub({ isOpen, onClose }: InquiriesHubProps) {
                         <button
                           onClick={() => updateStatus(inq.id, 'archived')}
                           title="Archive Inquiry"
-                          className="p-2 text-white/50 hover:bg-[#202020] border border-white/10 rounded-lg text-xs font-mono flex items-center gap-1.5 cursor-pointer bg-[#0A0A0A]"
+                          className="p-2 text-[#A8AFB8] hover:bg-[#171C2E] border border-white/10 rounded-lg text-xs font-mono flex items-center gap-1.5 cursor-pointer bg-[#10131A]"
                         >
                           <Archive className="w-3.5 h-3.5" />
                           <span className="hidden sm:inline">Archive</span>
@@ -203,7 +203,7 @@ export default function InquiriesHub({ isOpen, onClose }: InquiriesHubProps) {
                       <button
                         onClick={() => deleteInquiry(inq.id)}
                         title="Delete Permanently"
-                        className="p-2 text-rose-400 hover:bg-rose-950/30 border border-rose-900/20 rounded-lg text-xs font-mono flex items-center gap-1.5 cursor-pointer bg-[#0A0A0A]"
+                        className="p-2 text-rose-400 hover:bg-rose-950/30 border border-rose-900/20 rounded-lg text-xs font-mono flex items-center gap-1.5 cursor-pointer bg-[#10131A]"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
@@ -212,16 +212,16 @@ export default function InquiriesHub({ isOpen, onClose }: InquiriesHubProps) {
                 ))
               ) : (
                 <div className="h-96 flex flex-col items-center justify-center text-center space-y-4">
-                  <FolderOpen className="w-12 h-12 text-white/25" />
+                  <FolderOpen className="w-12 h-12 text-[#A8AFB8]/30" />
                   <div className="space-y-1">
                     <h4 className="font-display font-semibold text-white/85 uppercase">No active inquiries</h4>
-                    <p className="text-white/40 text-xs max-w-sm leading-relaxed">
+                    <p className="text-[#A8AFB8]/60 text-xs max-w-sm leading-relaxed">
                       Go ahead and submit a creative inquiry in the Contact section to witness localized database synchronization live!
                     </p>
                   </div>
                   <button 
                     onClick={loadInquiries}
-                    className="px-4 py-2 bg-[#161616] text-white/70 hover:bg-[#202020] hover:text-[#BCFF00] border border-white/10 text-xs font-mono rounded-xl flex items-center gap-2 cursor-pointer transition-colors"
+                    className="px-4 py-2 bg-[#171C2E] text-[#A8AFB8] hover:bg-white/[0.08] hover:text-[#FF8A4C] border border-white/10 text-xs font-mono rounded-xl flex items-center gap-2 cursor-pointer transition-colors"
                   >
                     <RefreshCw className="w-3.5 h-3.5" />
                     <span>Reset Samples</span>
@@ -232,17 +232,17 @@ export default function InquiriesHub({ isOpen, onClose }: InquiriesHubProps) {
 
             {/* Footer Control Panel */}
             {inquiries.length > 0 && (
-              <div id="hub-footer" className="p-6 md:p-8 border-t border-white/[0.06] bg-transparent flex items-center justify-between gap-4 relative">
+              <div id="hub-footer" className="p-6 md:p-8 border-t border-white/[0.08] bg-transparent flex items-center justify-between gap-4 relative">
                 <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent pointer-events-none" />
                 <button
                   onClick={clearAll}
-                  className="px-4 py-2.5 bg-rose-500/5 hover:bg-rose-500/10 border border-rose-900/30 text-rose-400 text-xs font-mono rounded-xl transition-all cursor-pointer"
+                  className="px-4 py-2.5 bg-rose-500/10 hover:bg-rose-500/20 border border-rose-900/30 text-rose-400 text-xs font-mono rounded-xl transition-all cursor-pointer"
                 >
                   Clear Database
                 </button>
                 <button
                   onClick={exportJSON}
-                  className="px-4 py-3 bg-[#BCFF00] hover:bg-white text-black text-xs font-display font-bold tracking-[0.15em] rounded-xl flex items-center gap-2 transition-all cursor-pointer shadow-md uppercase"
+                  className="px-4 py-3 bg-gradient-to-r from-[#E76A3C] to-[#FF8A4C] hover:from-[#FF8A4C] hover:to-[#E76A3C] text-white text-xs font-display font-bold tracking-[0.15em] rounded-xl flex items-center gap-2 transition-all cursor-pointer shadow-md uppercase"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>EXPORT SYSTEM DATA</span>
