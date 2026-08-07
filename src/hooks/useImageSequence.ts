@@ -33,33 +33,47 @@ export function useImageSequence({
     const loadSingleFrame = (index: number): Promise<HTMLImageElement> => {
       return new Promise((resolve) => {
         const paddedIndex = index.toString().padStart(padLength, '0');
-        const src = `${basePath}${prefix}${paddedIndex}.${extension}`;
-        const img = new Image();
+        
+        // Priority list of extensions starting with default extension
+        const extOrder = Array.from(new Set([extension, 'jpeg', 'jpg', 'png', 'webp']));
 
-        img.onload = () => {
-          if (isMounted) {
-            loadedCount++;
-            setProgress((loadedCount / totalFrames) * 100);
+        const tryNextExtension = (remainingExts: string[]) => {
+          if (remainingExts.length === 0) {
+            console.warn(`Failed to load frame index: ${index}`);
+            if (isMounted) {
+              loadedCount++;
+              setProgress((loadedCount / totalFrames) * 100);
+            }
+            // Fallback placeholder canvas
+            const canvas = document.createElement('canvas');
+            canvas.width = 1;
+            canvas.height = 1;
+            const placeholder = new Image();
+            placeholder.src = canvas.toDataURL();
+            placeholder.onload = () => resolve(placeholder);
+            return;
           }
-          resolve(img);
+
+          const currentExt = remainingExts[0];
+          const src = `${basePath}${prefix}${paddedIndex}.${currentExt}`;
+          const img = new Image();
+
+          img.onload = () => {
+            if (isMounted) {
+              loadedCount++;
+              setProgress((loadedCount / totalFrames) * 100);
+            }
+            resolve(img);
+          };
+
+          img.onerror = () => {
+            tryNextExtension(remainingExts.slice(1));
+          };
+
+          img.src = src;
         };
 
-        img.onerror = () => {
-          console.warn(`Failed to load frame: ${src}`);
-          if (isMounted) {
-            loadedCount++;
-            setProgress((loadedCount / totalFrames) * 100);
-          }
-          // Resolve with a transparent placeholder so sequence doesn't break
-          const canvas = document.createElement('canvas');
-          canvas.width = 1;
-          canvas.height = 1;
-          const placeholder = new Image();
-          placeholder.src = canvas.toDataURL();
-          placeholder.onload = () => resolve(placeholder);
-        };
-
-        img.src = src;
+        tryNextExtension(extOrder);
       });
     };
 
