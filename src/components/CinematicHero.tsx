@@ -185,13 +185,13 @@ export default function CinematicHero({ frames }: CinematicHeroProps) {
         {/* Overlay: Intro (0%–15%) */}
         {showIntro && (
           <div
-            className="absolute inset-0 z-10 flex flex-col items-center justify-center pointer-events-none px-4"
+            className="absolute inset-0 z-10 flex flex-col items-center justify-center md:items-start md:justify-center px-4 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto pointer-events-none"
             style={{ opacity: introOpacity, transform: `translateY(${parallaxY(0.07)}px)` }}
           >
-            <h1 className="font-display text-4xl sm:text-6xl md:text-8xl lg:text-9xl font-black text-[#F5F5F5] tracking-tighter uppercase mb-2 sm:mb-4 text-center leading-none drop-shadow-2xl">
+            <h1 className="font-display text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-[#F5F5F5] tracking-tighter uppercase mb-1 sm:mb-2 md:mb-3 text-center md:text-left leading-none drop-shadow-2xl">
               Sahil
             </h1>
-            <h1 className="font-display text-4xl sm:text-6xl md:text-8xl lg:text-9xl font-black text-[#F5F5F5] tracking-tighter uppercase mb-6 text-center leading-none drop-shadow-2xl">
+            <h1 className="font-display text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-[#F5F5F5] tracking-tighter uppercase mb-4 sm:mb-6 text-center md:text-left leading-none drop-shadow-2xl">
               Arote
             </h1>
             <div className="glass px-4 sm:px-6 py-2 sm:py-2.5 rounded-full border border-[#E76A3C]/30 shadow-[0_0_20px_rgba(231,106,60,0.15)]">
