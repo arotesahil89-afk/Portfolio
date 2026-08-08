@@ -27,8 +27,8 @@ export const PROJECTS: Project[] = [
     category: 'Full Stack Web',
     image: 'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=800&h=600&q=80',
     tags: ['Python', 'Django', 'PostgreSQL', 'Razorpay', 'PayPal', 'HTML5', 'CSS3', 'JavaScript'],
-    demoUrl: '#',
-    githubUrl: 'https://github.com/SahilArote',
+    demoUrl: 'https://trivon.onrender.com/',
+    githubUrl: 'https://github.com/SahilArote/trivon',
     impact: 'Integrated Razorpay and PayPal with dynamic admin catalog metrics',
     longDescription: 'A production-ready e-commerce site utilizing Python/Django and PostgreSQL. The application manages user accounts, handles search/filter mechanisms for products, coordinates a fully interactive shopping cart experience, processes payments securely using Razorpay and PayPal, integrates third-party delivery APIs, and hosts an admin panel for stock management.'
   },
